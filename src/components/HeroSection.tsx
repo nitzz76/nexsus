@@ -1,19 +1,53 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   PackageSearch,
   Plane,
   ShieldCheck,
   Ship,
   Truck,
 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/logisticsData';
 import type { NavSectionId } from './Navbar';
 
 interface HeroSectionProps {
   onNavigate: (id: NavSectionId) => void;
 }
+
+const HERO_SLIDES = [
+  {
+    url: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=75&fm=webp',
+    alt: 'Container port terminal cranes and vessel operations',
+    tag: 'Chennai (INMAA) • Colombo (LKCMB)',
+    title: 'Port-to-Port & Door-to-Door Global Cargo',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=75&fm=webp',
+    alt: 'Deep-sea container vessel in transit',
+    tag: 'Ocean Freight • FCL & LCL',
+    title: '120+ International Maritime Gateways',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=75&fm=webp',
+    alt: 'Commercial air cargo freighter',
+    tag: 'Air Freight • IATA Priority',
+    title: '24–72 Hour Express Global Airlift',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=75&fm=webp',
+    alt: 'Heavy road container haulage fleet',
+    tag: 'Road Transport • GPS Fleet',
+    title: 'Pan-India & Port Drayage Haulage',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=75&fm=webp',
+    alt: 'Bonded warehousing and export palletization',
+    tag: 'Warehousing • Export Crating',
+    title: 'Bonded Storage, Packing & Lashing',
+  },
+];
 
 const SAMPLE_TRACKING: Record<
   string,
@@ -65,6 +99,14 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
   const [trackingInput, setTrackingInput] = useState('NX-884210');
   const [trackedResult, setTrackedResult] = useState(SAMPLE_TRACKING['NX-884210']);
   const [notFound, setNotFound] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const handleTrack = (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,6 +118,8 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       setNotFound(true);
     }
   };
+
+  const currentSlide = HERO_SLIDES[slideIndex];
 
   return (
     <section className="bg-white py-10 lg:py-14">
@@ -112,7 +156,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               </button>
             </div>
 
-            {/* Real Business Utility: Shipment / AWB / B/L Tracker */}
+            {/* Shipment / AWB / B/L Tracker */}
             <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0B1F3A]">
@@ -175,31 +219,75 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right Column: Real Freight Photography + Core Modes */}
+          {/* Right Column: Zero-Lag Freight Operations Slideshow + Core Modes */}
           <div className="lg:col-span-6 space-y-4">
             <div className="relative h-[320px] sm:h-[380px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-              <img
-                src={COMPANY_INFO.heroImage}
-                alt="International container shipping port operations"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/80 via-[#0B1F3A]/15 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 text-white flex flex-wrap items-end justify-between gap-2">
+              {HERO_SLIDES.map((slide, idx) => (
+                <img
+                  key={slide.url}
+                  src={slide.url}
+                  alt={slide.alt}
+                  decoding="async"
+                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+                    idx === slideIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                  }`}
+                />
+              ))}
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-[#0B1F3A]/15 to-transparent" />
+
+              {/* Prev / Next Controls */}
+              <button
+                type="button"
+                aria-label="Previous slide"
+                onClick={() =>
+                  setSlideIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+                }
+                className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/85 hover:bg-white p-1.5 text-[#0B1F3A] shadow-sm transition-colors"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next slide"
+                onClick={() => setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/85 hover:bg-white p-1.5 text-[#0B1F3A] shadow-sm transition-colors"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+
+              {/* Slide Caption & Dots */}
+              <div className="absolute bottom-4 left-4 right-4 text-white flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-widest text-sky-300">
-                    Chennai (INMAA) • Colombo (LKCMB)
+                    {currentSlide.tag}
                   </div>
                   <div className="font-display text-lg font-bold">
-                    Port-to-Port &amp; Door-to-Door Global Cargo
+                    {currentSlide.title}
                   </div>
                 </div>
-                <button
-                  onClick={() => onNavigate('network')}
-                  className="rounded-lg bg-white/95 hover:bg-white text-[#0B1F3A] px-3.5 py-1.5 text-xs font-semibold transition-colors"
-                >
-                  View Trade Corridors →
-                </button>
+
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 mr-2">
+                    {HERO_SLIDES.map((s, idx) => (
+                      <button
+                        key={s.url}
+                        type="button"
+                        aria-label={`Show slide ${idx + 1}`}
+                        onClick={() => setSlideIndex(idx)}
+                        className={`h-1.5 rounded-full transition-all ${
+                          idx === slideIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <button
+                    onClick={() => onNavigate('network')}
+                    className="rounded-lg bg-white/95 hover:bg-white text-[#0B1F3A] px-3 py-1.5 text-xs font-semibold transition-colors"
+                  >
+                    Trade Corridors →
+                  </button>
+                </div>
               </div>
             </div>
 
