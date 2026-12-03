@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { LiquidMetalButton, ParticleNetwork } from '@designcodeio/threeui';
-import { ArrowDownRight, Compass, Plane, Ship, ShieldCheck } from 'lucide-react';
+import { ParticleNetwork } from '@designcodeio/threeui';
+import { ArrowRight, Compass, Plane, Ship, ShieldCheck } from 'lucide-react';
 import { NexusGlobeCanvas } from './three/NexusGlobeCanvas';
 import type { NavSectionId } from './Navbar';
 
@@ -25,16 +25,16 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-white pt-24 pb-14 border-b border-zinc-200/80"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-white pt-28 pb-14 border-b border-zinc-200/80"
     >
       {/* Subtle ThreeUI Light ParticleNetwork Backdrop */}
-      <div className="pointer-events-none absolute inset-0 opacity-20">
-        <ParticleNetwork mode="light" speed={0.4} className="w-full h-full" />
+      <div className="pointer-events-none absolute inset-0 opacity-18">
+        <ParticleNetwork mode="light" speed={0.35} className="w-full h-full" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Main Framo Framed Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Editorial Content */}
           <div className="lg:col-span-6 space-y-6">
             <motion.div
@@ -68,20 +68,20 @@ export function HeroSection({
               Integrated air freight, ocean container shipping, licensed customs brokerage, and export-grade warehousing—connecting India and Sri Lanka to 120+ international ports with end-to-end accountability.
             </motion.p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Primary & Secondary Executive CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-wrap items-center gap-3.5 pt-2"
             >
-              <div className="inline-block">
-                <LiquidMetalButton
-                  variant="pill"
-                  text="Request Freight Quote"
-                  onClick={() => onNavigate('quote', 'NEXUS // REQUEST QUOTATION')}
-                />
-              </div>
+              <button
+                onClick={() => onNavigate('quote', 'NEXUS // REQUEST QUOTATION')}
+                className="rounded-full bg-[#111113] hover:bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_25px_rgba(17,17,19,0.18)] transition-all flex items-center gap-2 group"
+              >
+                <span>Request Freight Quote</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </button>
 
               <button
                 onClick={() => onNavigate('network', 'NEXUS // TRADE CORRIDORS')}
@@ -89,7 +89,6 @@ export function HeroSection({
               >
                 <Compass className="h-4 w-4 text-blue-600 transition-transform group-hover:rotate-45" />
                 <span>View Global Corridors</span>
-                <ArrowDownRight className="h-4 w-4 text-zinc-400 group-hover:text-[#111113] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </button>
             </motion.div>
 
@@ -98,7 +97,7 @@ export function HeroSection({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.32, duration: 0.6 }}
-              className="flex flex-wrap items-center gap-5 pt-2 text-xs text-zinc-600 font-medium"
+              className="flex flex-wrap items-center gap-6 pt-3 border-t border-zinc-200/70 text-xs text-zinc-600 font-medium"
             >
               <span className="flex items-center gap-1.5">
                 <Plane className="h-3.5 w-3.5 text-blue-600" /> Air Freight
@@ -117,36 +116,31 @@ export function HeroSection({
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 relative h-[380px] sm:h-[460px] lg:h-[520px] rounded-2xl border border-zinc-200 bg-[#f7f7f8]/70 overflow-hidden"
+            className="lg:col-span-6 relative h-[390px] sm:h-[470px] lg:h-[520px] rounded-2xl border border-zinc-200 bg-gradient-to-b from-[#f7f7f8] to-white overflow-hidden"
           >
             <NexusGlobeCanvas
               activeHubId={activeHubId}
               scrollProgress={scrollProgress}
             />
 
-            {/* Floating Framed Network Card */}
-            <div className="pointer-events-none absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-80 rounded-xl border border-zinc-200 bg-white/95 backdrop-blur-md p-4 shadow-sm">
-              <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
-                <span>Active Trade Network</span>
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              </div>
-              <div className="mt-1.5 flex items-baseline justify-between">
-                <span className="font-display text-sm font-bold text-[#111113]">
-                  Chennai (INMAA) ↔ Colombo (LKCMB)
-                </span>
-                <span className="font-mono text-[10px] font-semibold text-emerald-700">
-                  OPERATIONAL
-                </span>
-              </div>
-              <p className="mt-1 text-xs text-zinc-500">
-                Interactive global freight network across Asia, Middle East, Europe &amp; Americas.
-              </p>
+            {/* Top Left Minimal Status Pill */}
+            <div className="pointer-events-none absolute top-4 left-4 rounded-full border border-zinc-200 bg-white/95 backdrop-blur-md px-3.5 py-1.5 flex items-center gap-2 shadow-xs">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="font-mono text-[10px] tracking-wider text-zinc-700 uppercase font-medium">
+                Chennai (INMAA) ↔ Colombo (LKCMB)
+              </span>
+            </div>
+
+            {/* Bottom Subtle Caption */}
+            <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono text-zinc-500 px-1">
+              <span>Interactive 3D Trade Network</span>
+              <span>120+ Global Ports</span>
             </div>
           </motion.div>
         </div>
 
         {/* Bottom Framo Hairline Grid Metrics */}
-        <div className="mt-12 lg:mt-16 rounded-2xl border border-zinc-200 bg-white grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200 overflow-hidden">
+        <div className="mt-12 lg:mt-14 rounded-2xl border border-zinc-200 bg-white grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200 overflow-hidden">
           {METRICS.map((m, idx) => (
             <motion.div
               key={m.label}

@@ -153,7 +153,7 @@ function RealisticEarthGroup({
   const cloudsRef = useRef<THREE.Mesh>(null);
   const targetRot = useRef({ x: 0.2, y: -1.4 });
 
-  const { colorMap, roughnessMap, cloudMap } = useMemo(() => createEarthTextures(), []);
+  const { colorMap, bumpMap, cloudMap } = useMemo(() => createEarthTextures(), []);
 
   const chennaiPos = useMemo(() => {
     const chennai = TRADE_HUBS[0];
@@ -202,9 +202,10 @@ function RealisticEarthGroup({
         <sphereGeometry args={[2.02, 64, 64]} />
         <meshStandardMaterial
           map={colorMap}
-          roughnessMap={roughnessMap}
-          roughness={0.85}
-          metalness={0.08}
+          bumpMap={bumpMap}
+          bumpScale={0.045}
+          roughness={0.78}
+          metalness={0.12}
         />
       </mesh>
 
