@@ -6,6 +6,8 @@ interface FooterSectionProps {
   onNavigate: (id: NavSectionId) => void;
 }
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export function FooterSection({ onNavigate }: FooterSectionProps) {
   return (
     <footer className="bg-[#0B1F3A] text-slate-300 border-t border-slate-800">
@@ -102,7 +104,7 @@ export function FooterSection({ onNavigate }: FooterSectionProps) {
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
           <span>
-            © {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.
+            © {CURRENT_YEAR} {COMPANY_INFO.name}. All rights reserved.
           </span>
           <span>Global Freight • Customs Brokerage • Export Logistics</span>
         </div>

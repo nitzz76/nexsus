@@ -13,7 +13,7 @@ export function App() {
 
   const handleNavigate = useCallback((id: NavSectionId) => {
     setActiveSection(id);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    window.scrollTo(0, 0);
   }, []);
 
   const handleSelectServiceQuote = useCallback(
@@ -46,7 +46,10 @@ export function App() {
           )}
 
           {activeSection === 'quote' && (
-            <QuoteSection preselectedService={preselectedService} />
+            <QuoteSection
+              key={preselectedService ?? 'default'}
+              preselectedService={preselectedService}
+            />
           )}
         </div>
       </main>

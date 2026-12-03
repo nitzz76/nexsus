@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   Box,
@@ -36,6 +36,15 @@ function ServiceIcon({ id }: { id: string }) {
 
 export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+
+  useEffect(() => {
+    if (!selectedService) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedService(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedService]);
 
   return (
     <section className="py-10 lg:py-14 px-4 sm:px-6 lg:px-10 bg-slate-50">
