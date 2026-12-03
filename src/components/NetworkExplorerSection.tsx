@@ -1,7 +1,6 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { Clock, Globe, MapPin, Radio, Route } from 'lucide-react';
+import { Clock, Globe, MapPin, Route } from 'lucide-react';
 import { TRADE_HUBS } from '../data/logisticsData';
-import { NexusGlobeCanvas } from './three/NexusGlobeCanvas';
+import { GlobalNetworkMap } from './GlobalNetworkMap';
 
 interface NetworkExplorerSectionProps {
   activeHubId: string;
@@ -15,40 +14,23 @@ export function NetworkExplorerSection({
   const activeHub = TRADE_HUBS.find((h) => h.id === activeHubId) ?? TRADE_HUBS[0];
 
   return (
-    <section
-      id="network"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-10 overflow-hidden bg-white border-b border-zinc-200/80"
-    >
-      <div className="relative z-10 mx-auto max-w-7xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6 }}
-          className="mb-12"
-        >
-          <span className="font-mono text-[11px] tracking-[0.2em] text-blue-600 uppercase font-medium">
-            02 // International Trade Network
+    <section id="network" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white border-b border-slate-200">
+      <div className="mx-auto max-w-7xl space-y-10">
+        <div>
+          <span className="font-mono text-xs tracking-[0.18em] text-[#0369A1] uppercase font-medium">
+            02 // Global Network &amp; Schedules
           </span>
-          <h2 className="mt-2.5 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111113] tracking-tight">
-            Chennai to Colombo &amp;{' '}
-            <span className="text-blue-600">Global Gateways</span>
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#0B1F3A]">
+            International Trade Corridors
           </h2>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center framo-frame rounded-2xl p-6 sm:p-8 lg:p-10">
-          {/* Interactive 3D Earth Viewport */}
-          <div className="lg:col-span-6 h-[340px] sm:h-[420px] relative rounded-xl bg-[#f7f7f8] border border-zinc-200 overflow-hidden">
-            <NexusGlobeCanvas activeHubId={activeHubId} />
-            <div className="pointer-events-none absolute top-4 left-4 framo-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 text-[11px] font-mono text-[#111113] font-medium">
-              <Radio className="h-3.5 w-3.5 text-emerald-600" />
-              <span>PORT HUB: {activeHub.portCode}</span>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="lg:col-span-6 h-[320px] sm:h-[360px]">
+            <GlobalNetworkMap activeHubId={activeHubId} onSelectHub={onSelectHub} />
           </div>
 
-          {/* Hub Selector & Animated Telemetry */}
-          <div className="lg:col-span-6 space-y-6">
-            {/* Hub Pill Selector */}
+          <div className="lg:col-span-6 space-y-5">
             <div className="flex flex-wrap gap-2">
               {TRADE_HUBS.map((hub) => {
                 const isSelected = hub.id === activeHubId;
@@ -56,95 +38,120 @@ export function NetworkExplorerSection({
                   <button
                     key={hub.id}
                     onClick={() => onSelectHub(hub.id)}
-                    className={`relative px-4 py-2 rounded-full text-xs font-medium transition-colors ${
+                    className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
                       isSelected
-                        ? 'text-white font-semibold'
-                        : 'text-zinc-700 bg-[#f7f7f8] border border-zinc-200 hover:border-zinc-400'
+                        ? 'bg-[#0B1F3A] text-white font-semibold'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
-                    {isSelected && (
-                      <motion.span
-                        layoutId="hub-selector-pill"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-[#111113]"
-                      />
-                    )}
-                    <span className="relative z-10 flex items-center gap-1.5">
-                      <span>{hub.name}</span>
-                      <span className="font-mono text-[10px] opacity-75">
-                        {hub.portCode}
-                      </span>
-                    </span>
+                    {hub.name} ({hub.portCode})
                   </button>
                 );
               })}
             </div>
 
-            {/* Animated Hub Details */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeHub.id}
-                initial={{ opacity: 0, x: 14 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -14 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-5"
-              >
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-mono text-blue-600 font-medium">
-                    <MapPin className="h-3.5 w-3.5" />
-                    <span>
-                      {activeHub.country} • {activeHub.portCode}
+            <div className="space-y-4">
+              <div>
+                <div className="flex items-center gap-1.5 text-xs font-mono text-[#0369A1] font-medium">
+                  <MapPin className="h-3.5 w-3.5" />
+                  <span>
+                    {activeHub.country} • {activeHub.portCode}
+                  </span>
+                </div>
+                <h3 className="mt-1 font-display text-2xl font-bold text-[#0B1F3A]">
+                  {activeHub.name}
+                </h3>
+                <p className="text-sm text-slate-600">{activeHub.role}</p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-lg bg-slate-50 border border-slate-200 p-3.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
+                    <Clock className="h-3.5 w-3.5 text-[#0369A1]" />
+                    TRANSIT FROM CHENNAI
+                  </div>
+                  <div className="mt-1 font-display text-sm font-bold text-[#0B1F3A]">
+                    {activeHub.transitFromChennai}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-slate-50 border border-slate-200 p-3.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
+                    <Globe className="h-3.5 w-3.5 text-[#0369A1]" />
+                    FREQUENCY
+                  </div>
+                  <div className="mt-1 font-display text-sm font-bold text-[#0B1F3A]">
+                    {activeHub.frequency}
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-lg bg-slate-50 border border-slate-200 p-3.5">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-slate-600">
+                  <Route className="h-3.5 w-3.5 text-emerald-700" />
+                  <span>CUSTOMS PROTOCOL: {activeHub.customsSla}</span>
+                </div>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {activeHub.activeCorridors.map((c) => (
+                    <span
+                      key={c}
+                      className="rounded-md bg-white border border-slate-200 px-2.5 py-1 text-xs font-mono text-[#0B1F3A]"
+                    >
+                      → {c}
                     </span>
-                  </div>
-                  <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-[#111113]">
-                    {activeHub.name}
-                  </h3>
-                  <p className="mt-1 text-sm text-zinc-600">{activeHub.role}</p>
+                  ))}
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div className="rounded-xl bg-[#f7f7f8] border border-zinc-200 p-4">
-                    <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-500">
-                      <Clock className="h-3.5 w-3.5 text-blue-600" />
-                      TRANSIT FROM CHENNAI
-                    </div>
-                    <div className="mt-1.5 font-display text-base font-bold text-[#111113] tabular-nums">
-                      {activeHub.transitFromChennai}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl bg-[#f7f7f8] border border-zinc-200 p-4">
-                    <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-500">
-                      <Globe className="h-3.5 w-3.5 text-blue-600" />
-                      SAILING &amp; FLIGHT SCHEDULE
-                    </div>
-                    <div className="mt-1.5 font-display text-base font-bold text-[#111113]">
-                      {activeHub.frequency}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="rounded-xl bg-[#f7f7f8] border border-zinc-200 p-4">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-zinc-600">
-                    <span className="flex items-center gap-2">
-                      <Route className="h-3.5 w-3.5 text-emerald-600" />
-                      CUSTOMS PROTOCOL: {activeHub.customsSla}
-                    </span>
-                  </div>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {activeHub.activeCorridors.map((c) => (
-                      <span
-                        key={c}
-                        className="rounded-full bg-white border border-zinc-200 px-3 py-1 text-xs font-mono text-[#111113]"
-                      >
-                        → {c}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+        {/* Port-to-Port Schedule Directory Table */}
+        <div className="rounded-xl border border-slate-200 overflow-hidden">
+          <div className="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+            <span className="font-display text-sm font-bold text-[#0B1F3A]">
+              Active Port-to-Port Transit Directory (From INMAA)
+            </span>
+            <span className="font-mono text-[11px] text-slate-500">
+              Updated Daily
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-white border-b border-slate-200 text-[11px] font-mono uppercase text-slate-500">
+                <tr>
+                  <th className="px-5 py-3">Destination Hub</th>
+                  <th className="px-5 py-3">UN/LOCODE</th>
+                  <th className="px-5 py-3">Transit Window</th>
+                  <th className="px-5 py-3">Schedule Frequency</th>
+                  <th className="px-5 py-3">Customs SLA</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 bg-white">
+                {TRADE_HUBS.slice(1).map((hub) => (
+                  <tr
+                    key={hub.id}
+                    onClick={() => onSelectHub(hub.id)}
+                    className={`cursor-pointer hover:bg-slate-50 transition-colors ${
+                      hub.id === activeHubId ? 'bg-sky-50/50' : ''
+                    }`}
+                  >
+                    <td className="px-5 py-3.5 font-semibold text-[#0B1F3A]">
+                      {hub.name}, {hub.country}
+                    </td>
+                    <td className="px-5 py-3.5 font-mono text-xs text-[#0369A1]">
+                      {hub.portCode}
+                    </td>
+                    <td className="px-5 py-3.5 text-slate-700">
+                      {hub.transitFromChennai}
+                    </td>
+                    <td className="px-5 py-3.5 text-slate-600">{hub.frequency}</td>
+                    <td className="px-5 py-3.5 font-mono text-xs text-emerald-700">
+                      {hub.customsSla}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

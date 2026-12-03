@@ -1,13 +1,4 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import {
-  AmberHalftone,
-  ConstellationField,
-  FlowField,
-  FluxVortex,
-  ParticleNetwork,
-  TopoField,
-} from '@designcodeio/threeui';
 import {
   ArrowUpRight,
   Box,
@@ -24,23 +15,6 @@ import type { NavSectionId } from './Navbar';
 
 interface ServicesSectionProps {
   onSelectServiceQuote: (serviceTitle: string, target: NavSectionId) => void;
-}
-
-function ServiceShaderBackdrop({ shaderKey }: { shaderKey: ServiceItem['shaderKey'] }) {
-  switch (shaderKey) {
-    case 'constellation':
-      return <ConstellationField mode="light" speed={0.5} opacity={0.25} className="w-full h-full" />;
-    case 'flow':
-      return <FlowField mode="light" speed={0.55} opacity={0.25} className="w-full h-full" />;
-    case 'topo':
-      return <TopoField className="w-full h-full opacity-15" />;
-    case 'particle':
-      return <ParticleNetwork mode="light" speed={0.5} opacity={0.25} className="w-full h-full" />;
-    case 'vortex':
-      return <FluxVortex mode="light" speed={0.5} opacity={0.25} className="w-full h-full" />;
-    case 'amber':
-      return <AmberHalftone mode="light" speed={0.5} opacity={0.22} className="w-full h-full" />;
-  }
 }
 
 function ServiceIcon({ id }: { id: string }) {
@@ -66,169 +40,128 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
   return (
     <section
       id="services"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-10 overflow-hidden bg-[#f7f7f8] border-b border-zinc-200/80"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-slate-50 border-b border-slate-200"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
-        >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="font-mono text-[11px] tracking-[0.2em] text-blue-600 uppercase font-medium">
-              01 // Core Capabilities
+            <span className="font-mono text-xs tracking-[0.18em] text-[#0369A1] uppercase font-medium">
+              01 // Core Logistics Divisions
             </span>
-            <h2 className="mt-2.5 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111113] tracking-tight">
-              Comprehensive Freight &amp; Export Solutions
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#0B1F3A]">
+              Comprehensive Freight &amp; Export Services
             </h2>
           </div>
-          <p className="max-w-md text-sm sm:text-base text-zinc-600 leading-relaxed">
-            Six specialized logistics divisions engineered for regulatory compliance, cargo security, and predictable global transit schedules.
+          <p className="max-w-md text-sm text-slate-600 leading-relaxed">
+            Six specialized divisions engineered for regulatory compliance, cargo integrity, and predictable international transit schedules.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Framo Hairline Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 perspective-1200">
-          {SERVICES.map((service, idx) => (
-            <motion.article
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {SERVICES.map((service) => (
+            <article
               key={service.id}
-              layoutId={`service-card-${service.id}`}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.55,
-                delay: idx * 0.05,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              whileHover={{ y: -4 }}
               onClick={() => setSelectedService(service)}
-              className="group relative cursor-pointer overflow-hidden rounded-2xl framo-frame p-7 flex flex-col justify-between min-h-[330px] transition-all hover:border-zinc-400"
+              className="group cursor-pointer rounded-xl bg-white border border-slate-200 p-6 flex flex-col justify-between hover:border-[#0369A1] transition-colors"
             >
-              {/* Subtle Atmospheric Backdrop */}
-              <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-45 transition-opacity duration-500">
-                <ServiceShaderBackdrop shaderKey={service.shaderKey} />
-              </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-white/90 to-white/75" />
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-[#0B1F3A] group-hover:bg-[#0B1F3A] group-hover:text-white transition-colors">
+                    <ServiceIcon id={service.id} />
+                  </span>
+                  <span className="font-mono text-xs text-slate-400">{service.code}</span>
+                </div>
 
-              {/* Top Row */}
-              <div className="relative z-10 flex items-center justify-between">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#f7f7f8] border border-zinc-200 text-[#111113] group-hover:bg-[#111113] group-hover:text-white group-hover:border-[#111113] transition-all">
-                  <ServiceIcon id={service.id} />
-                </span>
-                <span className="font-mono text-[11px] tracking-widest text-zinc-400 group-hover:text-blue-600 transition-colors">
-                  {service.code}
-                </span>
-              </div>
-
-              {/* Body */}
-              <div className="relative z-10 mt-8">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-blue-600 font-medium">
+                <div className="mt-5 font-mono text-[11px] uppercase tracking-wider text-[#0369A1] font-medium">
                   {service.sla}
                 </div>
-                <h3 className="mt-2 font-display text-xl font-bold text-[#111113] group-hover:text-blue-600 transition-colors">
+                <h3 className="mt-1.5 font-display text-lg font-bold text-[#0B1F3A]">
                   {service.title}
                 </h3>
-                <p className="mt-2 text-sm text-zinc-600 leading-relaxed line-clamp-3">
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                   {service.description}
                 </p>
               </div>
 
-              {/* Footer */}
-              <div className="relative z-10 mt-6 pt-4 border-t border-zinc-200/80 flex items-center justify-between text-xs font-semibold text-zinc-700 group-hover:text-[#111113]">
-                <span>View Service Scope</span>
-                <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:text-blue-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0B1F3A]">
+                <span>View Operational Scope</span>
+                <ArrowUpRight className="h-4 w-4 text-[#0369A1]" />
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
 
-      {/* Shared-Layout Modal Transition */}
-      <AnimatePresence>
-        {selectedService && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedService(null)}
-            className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-zinc-950/35 backdrop-blur-sm"
+      {/* Clean Instant Modal */}
+      {selectedService && (
+        <div
+          onClick={() => setSelectedService(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-xl rounded-xl bg-white border border-slate-200 shadow-xl p-6 sm:p-8"
           >
-            <motion.div
-              layoutId={`service-card-${selectedService.id}`}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white border border-zinc-200 shadow-2xl p-7 sm:p-9"
-            >
-              <div className="relative z-10">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3.5">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#111113] text-white">
-                      <ServiceIcon id={selectedService.id} />
-                    </span>
-                    <div>
-                      <span className="font-mono text-xs text-blue-600 font-medium">
-                        {selectedService.code} • {selectedService.sla}
-                      </span>
-                      <h3 className="font-display text-2xl font-bold text-[#111113]">
-                        {selectedService.title}
-                      </h3>
-                    </div>
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B1F3A] text-white">
+                  <ServiceIcon id={selectedService.id} />
+                </span>
+                <div>
+                  <div className="font-mono text-xs text-[#0369A1] font-medium">
+                    {selectedService.code} • {selectedService.sla}
                   </div>
-                  <button
-                    onClick={() => setSelectedService(null)}
-                    aria-label="Close service specifications"
-                    className="rounded-full p-2 text-zinc-500 hover:text-[#111113] hover:bg-zinc-100 transition-colors"
-                  >
-                    <X className="h-5 w-5" />
-                  </button>
-                </div>
-
-                <p className="mt-5 text-sm sm:text-base text-zinc-600 leading-relaxed">
-                  {selectedService.description}
-                </p>
-
-                <div className="mt-6 space-y-2.5">
-                  <div className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-                    Operational Scope &amp; Standards
-                  </div>
-                  {selectedService.highlights.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-3 rounded-xl bg-[#f7f7f8] border border-zinc-200 px-4 py-3 text-sm text-zinc-800"
-                    >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-8 flex flex-wrap items-center justify-end gap-3">
-                  <button
-                    onClick={() => setSelectedService(null)}
-                    className="rounded-full px-5 py-2.5 text-xs font-medium text-zinc-600 hover:text-[#111113] transition-colors"
-                  >
-                    Close
-                  </button>
-                  <button
-                    onClick={() => {
-                      const title = selectedService.title;
-                      setSelectedService(null);
-                      onSelectServiceQuote(title, 'quote');
-                    }}
-                    className="rounded-full bg-[#111113] hover:bg-blue-600 px-6 py-2.5 text-xs font-semibold text-white transition-colors flex items-center gap-1.5"
-                  >
-                    <span>Request Quotation</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </button>
+                  <h3 className="font-display text-xl font-bold text-[#0B1F3A]">
+                    {selectedService.title}
+                  </h3>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <button
+                onClick={() => setSelectedService(null)}
+                aria-label="Close modal"
+                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <p className="mt-4 text-sm text-slate-600 leading-relaxed">
+              {selectedService.description}
+            </p>
+
+            <div className="mt-5 space-y-2">
+              {selectedService.highlights.map((item) => (
+                <div
+                  key={item}
+                  className="flex items-center gap-2.5 rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800"
+                >
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0369A1]" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                onClick={() => setSelectedService(null)}
+                className="rounded-lg px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-900"
+              >
+                Close
+              </button>
+              <button
+                onClick={() => {
+                  const title = selectedService.title;
+                  setSelectedService(null);
+                  onSelectServiceQuote(title, 'quote');
+                }}
+                className="rounded-lg bg-[#0B1F3A] hover:bg-[#132F54] px-5 py-2 text-xs font-semibold text-white"
+              >
+                Request Quotation
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

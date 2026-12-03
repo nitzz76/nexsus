@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Clock, Plane, Send, Ship, Truck } from 'lucide-react';
 import { COMPANY_INFO } from '../data/logisticsData';
 
@@ -20,6 +19,7 @@ export function QuoteSection({ preselectedService }: QuoteSectionProps) {
   const [mode, setMode] = useState<FreightMode>('air');
   const [origin, setOrigin] = useState('Chennai (INMAA)');
   const [destination, setDestination] = useState('Colombo (LKCMB)');
+  const [incoterm, setIncoterm] = useState('FOB (Free On Board)');
   const [weight, setWeight] = useState('1,250 kg / 4.2 CBM');
   const [cargoType, setCargoType] = useState(
     preselectedService || 'Industrial Machinery & Export Cargo'
@@ -40,29 +40,22 @@ export function QuoteSection({ preselectedService }: QuoteSectionProps) {
   return (
     <section
       id="quote"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-10 overflow-hidden bg-[#f7f7f8] border-b border-zinc-200/80"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-slate-50 border-b border-slate-200"
     >
-      <div className="relative z-10 mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-2xl mx-auto mb-12"
-        >
-          <span className="font-mono text-[11px] tracking-[0.2em] text-blue-600 uppercase font-medium">
-            03 // Freight Quotation &amp; Scheduling
+      <div className="mx-auto max-w-5xl">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="font-mono text-xs tracking-[0.18em] text-[#0369A1] uppercase font-medium">
+            03 // Freight Quotation Desk
           </span>
-          <h2 className="mt-2.5 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111113] tracking-tight">
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#0B1F3A]">
             Request a Freight Quotation
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-zinc-600">
-            Specify your trade lane and cargo profile to receive a customs-cleared rate schedule from our Chennai &amp; Colombo operations desk.
+          <p className="mt-2.5 text-sm sm:text-base text-slate-600">
+            Specify your trade lane, Incoterms, and cargo profile to receive a customs-cleared rate schedule from our Chennai &amp; Colombo operations desk.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="framo-frame rounded-2xl p-6 sm:p-10">
-          {/* Mode Selector Tabs */}
+        <div className="rounded-xl bg-white border border-slate-200 p-6 sm:p-8">
           <div className="flex flex-wrap justify-center gap-2 mb-8">
             {MODES.map((m) => {
               const Icon = m.icon;
@@ -75,166 +68,158 @@ export function QuoteSection({ preselectedService }: QuoteSectionProps) {
                     setMode(m.id);
                     setSubmitted(false);
                   }}
-                  className={`relative px-5 py-2.5 rounded-full text-xs font-medium transition-colors flex items-center gap-2 ${
+                  className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 ${
                     isSelected
-                      ? 'text-white font-semibold'
-                      : 'text-zinc-700 bg-[#f7f7f8] border border-zinc-200 hover:border-zinc-400'
+                      ? 'bg-[#0B1F3A] text-white font-semibold'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="quote-mode-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-[#111113]"
-                    />
-                  )}
-                  <Icon className="relative z-10 h-4 w-4" />
-                  <span className="relative z-10">{m.label}</span>
+                  <Icon className="h-4 w-4" />
+                  <span>{m.label}</span>
                 </button>
               );
             })}
           </div>
 
-          <AnimatePresence mode="wait">
-            {!submitted ? (
-              <motion.form
-                key="quote-form"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
-                onSubmit={handleSubmit}
-                className="grid grid-cols-1 md:grid-cols-2 gap-5"
-              >
-                <div>
-                  <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">
-                    Origin Port / City
-                  </label>
-                  <select
-                    value={origin}
-                    onChange={(e) => setOrigin(e.target.value)}
-                    className="w-full rounded-xl bg-white border border-zinc-200 px-4 py-3 text-sm text-[#111113] focus:border-blue-600 focus:outline-none"
-                  >
-                    <option>Chennai (INMAA)</option>
-                    <option>Colombo (LKCMB)</option>
-                    <option>Ennore / Kattupalli Port</option>
-                    <option>Bengaluru ICD (INWFD)</option>
-                    <option>Dubai Jebel Ali (AEDXB)</option>
-                  </select>
-                </div>
+          {!submitted ? (
+            <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-1.5">
+                  Origin Port / City
+                </label>
+                <select
+                  value={origin}
+                  onChange={(e) => setOrigin(e.target.value)}
+                  className="w-full rounded-lg bg-white border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0369A1] focus:outline-none"
+                >
+                  <option>Chennai (INMAA)</option>
+                  <option>Colombo (LKCMB)</option>
+                  <option>Ennore / Kattupalli Port</option>
+                  <option>Bengaluru ICD (INWFD)</option>
+                  <option>Dubai Jebel Ali (AEDXB)</option>
+                </select>
+              </div>
 
-                <div>
-                  <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">
-                    Destination Port / City
-                  </label>
-                  <select
-                    value={destination}
-                    onChange={(e) => setDestination(e.target.value)}
-                    className="w-full rounded-xl bg-white border border-zinc-200 px-4 py-3 text-sm text-[#111113] focus:border-blue-600 focus:outline-none"
-                  >
-                    <option>Colombo (LKCMB)</option>
-                    <option>Singapore (SGSIN)</option>
-                    <option>Dubai Jebel Ali (AEDXB)</option>
-                    <option>Rotterdam (NLRTM)</option>
-                    <option>Los Angeles (USLAX)</option>
-                  </select>
-                </div>
+              <div>
+                <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-1.5">
+                  Destination Port / City
+                </label>
+                <select
+                  value={destination}
+                  onChange={(e) => setDestination(e.target.value)}
+                  className="w-full rounded-lg bg-white border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0369A1] focus:outline-none"
+                >
+                  <option>Colombo (LKCMB)</option>
+                  <option>Singapore (SGSIN)</option>
+                  <option>Dubai Jebel Ali (AEDXB)</option>
+                  <option>Rotterdam (NLRTM)</option>
+                  <option>Los Angeles (USLAX)</option>
+                </select>
+              </div>
 
-                <div>
-                  <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">
-                    Gross Weight / Volume
-                  </label>
-                  <input
-                    type="text"
-                    value={weight}
-                    onChange={(e) => setWeight(e.target.value)}
-                    required
-                    className="w-full rounded-xl bg-white border border-zinc-200 px-4 py-3 text-sm text-[#111113] focus:border-blue-600 focus:outline-none"
-                  />
-                </div>
+              <div>
+                <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-1.5">
+                  Incoterm
+                </label>
+                <select
+                  value={incoterm}
+                  onChange={(e) => setIncoterm(e.target.value)}
+                  className="w-full rounded-lg bg-white border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0369A1] focus:outline-none"
+                >
+                  <option>FOB (Free On Board)</option>
+                  <option>CIF (Cost, Insurance &amp; Freight)</option>
+                  <option>EXW (Ex Works)</option>
+                  <option>DDP (Delivered Duty Paid)</option>
+                </select>
+              </div>
 
-                <div>
-                  <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">
-                    Corporate Email or Phone
-                  </label>
-                  <input
-                    type="text"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@company.com or +91..."
-                    required
-                    className="w-full rounded-xl bg-white border border-zinc-200 px-4 py-3 text-sm text-[#111113] placeholder:text-zinc-400 focus:border-blue-600 focus:outline-none"
-                  />
-                </div>
+              <div>
+                <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-1.5">
+                  Gross Weight / Volume
+                </label>
+                <input
+                  type="text"
+                  value={weight}
+                  onChange={(e) => setWeight(e.target.value)}
+                  required
+                  className="w-full rounded-lg bg-white border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0369A1] focus:outline-none"
+                />
+              </div>
 
-                <div className="md:col-span-2">
-                  <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">
-                    Commodity &amp; Handling Requirements (Crating / Lashing / Customs)
-                  </label>
-                  <input
-                    type="text"
-                    value={cargoType}
-                    onChange={(e) => setCargoType(e.target.value)}
-                    className="w-full rounded-xl bg-white border border-zinc-200 px-4 py-3 text-sm text-[#111113] focus:border-blue-600 focus:outline-none"
-                  />
-                </div>
+              <div>
+                <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-1.5">
+                  Corporate Email or Phone
+                </label>
+                <input
+                  type="text"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@company.com or +91..."
+                  required
+                  className="w-full rounded-lg bg-white border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0369A1] focus:outline-none"
+                />
+              </div>
 
-                {/* Live Estimator Bar */}
-                <div className="md:col-span-2 mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-[#f7f7f8] border border-zinc-200 p-5">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111113] text-white">
-                      <Clock className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <div className="font-mono text-[11px] text-blue-600 uppercase font-medium">
-                        Estimated Transit Window ({activeMode.label})
-                      </div>
-                      <div className="font-display text-base font-bold text-[#111113] tabular-nums">
-                        {origin} → {destination} • {activeMode.etaBase}
-                      </div>
+              <div>
+                <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-1.5">
+                  Commodity &amp; Handling Requirements
+                </label>
+                <input
+                  type="text"
+                  value={cargoType}
+                  onChange={(e) => setCargoType(e.target.value)}
+                  className="w-full rounded-lg bg-white border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0369A1] focus:outline-none"
+                />
+              </div>
+
+              <div className="md:col-span-2 mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-slate-50 border border-slate-200 p-4">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B1F3A] text-white">
+                    <Clock className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <div className="font-mono text-[11px] text-[#0369A1] uppercase font-medium">
+                      Estimated Transit ({activeMode.label} • {incoterm.split(' ')[0]})
+                    </div>
+                    <div className="font-display text-sm sm:text-base font-bold text-[#0B1F3A]">
+                      {origin} → {destination} • {activeMode.etaBase}
                     </div>
                   </div>
+                </div>
 
-                  <button
-                    type="submit"
-                    className="rounded-full bg-[#111113] hover:bg-blue-600 px-7 py-3 text-sm font-semibold text-white transition-colors flex items-center justify-center gap-2 shrink-0"
-                  >
-                    <span>Submit Quote Request</span>
-                    <Send className="h-4 w-4" />
-                  </button>
-                </div>
-              </motion.form>
-            ) : (
-              <motion.div
-                key="quote-success"
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                className="py-10 text-center space-y-4"
-              >
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">
-                  <CheckCircle2 className="h-8 w-8" />
-                </div>
-                <h3 className="font-display text-2xl font-bold text-[#111113]">
-                  Quotation Request Received
-                </h3>
-                <p className="max-w-md mx-auto text-sm text-zinc-600">
-                  Our Chennai Operations Desk ({COMPANY_INFO.phone}) has logged your{' '}
-                  <span className="text-blue-600 font-semibold">{activeMode.label}</span> inquiry for{' '}
-                  <span className="text-[#111113] font-semibold">
-                    {origin} → {destination}
-                  </span>
-                  . A tailored freight and customs schedule will follow shortly.
-                </p>
                 <button
-                  onClick={() => setSubmitted(false)}
-                  className="mt-4 rounded-full border border-zinc-300 px-5 py-2 text-xs font-medium text-zinc-700 hover:text-[#111113] hover:border-[#111113] transition-colors"
+                  type="submit"
+                  className="rounded-lg bg-[#0B1F3A] hover:bg-[#132F54] px-6 py-3 text-sm font-semibold text-white transition-colors flex items-center justify-center gap-2 shrink-0"
                 >
-                  Submit Another Shipment
+                  <span>Submit Quote Request</span>
+                  <Send className="h-4 w-4" />
                 </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
+              </div>
+            </form>
+          ) : (
+            <div className="py-10 text-center space-y-4">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">
+                <CheckCircle2 className="h-7 w-7" />
+              </div>
+              <h3 className="font-display text-2xl font-bold text-[#0B1F3A]">
+                Quotation Request Received
+              </h3>
+              <p className="max-w-md mx-auto text-sm text-slate-600">
+                Our Chennai Operations Desk ({COMPANY_INFO.phone}) has logged your{' '}
+                <span className="text-[#0369A1] font-semibold">{activeMode.label}</span> inquiry for{' '}
+                <span className="text-[#0B1F3A] font-semibold">
+                  {origin} → {destination}
+                </span>{' '}
+                ({incoterm}). A tailored freight and customs schedule will follow shortly.
+              </p>
+              <button
+                onClick={() => setSubmitted(false)}
+                className="mt-2 rounded-lg border border-slate-300 px-5 py-2 text-xs font-medium text-slate-700 hover:border-[#0B1F3A] transition-colors"
+              >
+                Submit Another Shipment
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

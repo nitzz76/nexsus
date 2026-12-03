@@ -1,35 +1,27 @@
 @import "tailwindcss";
-@import "@designcodeio/threeui/style.css";
 
 @layer base {
   :root {
-    --framo-bg: #ffffff;
-    --framo-surface: #f7f7f8;
-    --framo-ink: #111113;
-    --framo-muted: #52525b;
-    --framo-border: rgba(17, 17, 19, 0.09);
-    --framo-border-strong: rgba(17, 17, 19, 0.16);
-    --framo-accent: #2563eb;
-    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
   }
 
   html {
-    background-color: var(--framo-bg);
-    color: var(--framo-ink);
+    background-color: #ffffff;
+    color: #0f172a;
     font-family: var(--font-sans);
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
-    background: var(--framo-bg);
+    background: #ffffff;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
 
   .font-mono {
@@ -37,44 +29,17 @@
   }
 }
 
-/* Framo Architectural Framed Surfaces */
-.framo-frame {
-  background: #ffffff;
-  border: 1px solid var(--framo-border);
-  box-shadow: 0 1px 2px rgba(17, 17, 19, 0.03);
-}
-
-.framo-surface {
-  background: var(--framo-surface);
-  border: 1px solid var(--framo-border);
-}
-
-.framo-pill {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border: 1px solid var(--framo-border);
-  box-shadow: 0 4px 20px rgba(17, 17, 19, 0.05);
-}
-
-/* Custom subtle scrollbar */
+/* Clean custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f7f8;
+  background: #f8fafc;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(17, 17, 19, 0.18);
+  background: rgba(15, 23, 42, 0.2);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(17, 17, 19, 0.36);
-}
-
-.perspective-1200 {
-  perspective: 1200px;
-}
-.preserve-3d {
-  transform-style: preserve-3d;
+  background: rgba(15, 23, 42, 0.35);
 }

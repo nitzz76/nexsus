@@ -1,89 +1,93 @@
-import { motion } from 'framer-motion';
-import { Anchor, ArrowUpRight, Globe2 } from 'lucide-react';
+import { Anchor, Mail, Phone } from 'lucide-react';
+import { COMPANY_INFO } from '../data/logisticsData';
 
 export type NavSectionId = 'hero' | 'services' | 'network' | 'quote';
 
 interface NavbarProps {
   activeSection: NavSectionId;
-  onNavigate: (id: NavSectionId, label: string) => void;
+  onNavigate: (id: NavSectionId) => void;
 }
 
 const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
-  { id: 'hero', label: 'Overview' },
+  { id: 'hero', label: 'Overview & Track' },
   { id: 'services', label: 'Services' },
-  { id: 'network', label: 'Network' },
-  { id: 'quote', label: 'Quote' },
+  { id: 'network', label: 'Global Network' },
+  { id: 'quote', label: 'Request Quote' },
 ];
 
 export function Navbar({ activeSection, onNavigate }: NavbarProps) {
   return (
-    <motion.header
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 bg-white/88 backdrop-blur-md border-b border-zinc-200/80"
-    >
+    <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
+      {/* Top Corporate Utility Strip */}
+      <div className="bg-[#0B1F3A] text-slate-200 text-xs py-1.5 px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2">
+          <span className="font-mono text-[11px] tracking-wide">
+            NEXUS LOGISTICS &amp; EXPORT PVT LTD • CHENNAI (INMAA) • COLOMBO (LKCMB)
+          </span>
+          <div className="flex items-center gap-4">
+            <a
+              href="tel:+919944011008"
+              className="flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Phone className="h-3 w-3 text-sky-400" />
+              <span>{COMPANY_INFO.phone}</span>
+            </a>
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              className="hidden sm:flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Mail className="h-3 w-3 text-sky-400" />
+              <span>{COMPANY_INFO.email}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Navigation Bar */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-        {/* Brand */}
         <button
-          onClick={() => onNavigate('hero', 'NEXUS // OVERVIEW')}
-          className="flex items-center gap-3 group"
+          onClick={() => onNavigate('hero')}
+          className="flex items-center gap-3 text-left"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#111113] text-white group-hover:bg-blue-600 transition-colors">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0B1F3A] text-white">
             <Anchor className="h-4 w-4" />
           </span>
-          <div className="text-left">
-            <div className="font-display text-sm font-bold tracking-tight text-[#111113] leading-none">
-              NEXUS
+          <div>
+            <div className="font-display text-base font-bold text-[#0B1F3A] leading-none">
+              NEXUS LOGISTICS
             </div>
-            <div className="font-mono text-[10px] tracking-[0.12em] text-zinc-500 mt-0.5 uppercase">
-              Logistics &amp; Export
+            <div className="font-mono text-[10px] tracking-[0.14em] text-slate-500 mt-0.5 uppercase">
+              &amp; Export Pvt Ltd
             </div>
           </div>
         </button>
 
-        {/* Center Navigation */}
-        <nav className="hidden md:flex items-center gap-1 rounded-full bg-[#f7f7f8] border border-zinc-200 p-1">
+        <nav className="hidden md:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}
-                onClick={() => onNavigate(item.id, `NEXUS // ${item.label.toUpperCase()}`)}
-                className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                  isActive ? 'text-white font-semibold' : 'text-zinc-600 hover:text-[#111113]'
+                onClick={() => onNavigate(item.id)}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-slate-100 text-[#0B1F3A] font-semibold'
+                    : 'text-slate-600 hover:text-[#0B1F3A] hover:bg-slate-50'
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#111113]"
-                  />
-                )}
-                <span className="relative z-10">{item.label}</span>
+                {item.label}
               </button>
             );
           })}
         </nav>
 
-        {/* Right Regional Indicator + Primary Action */}
-        <div className="flex items-center gap-3">
-          <div className="hidden lg:flex items-center gap-2 text-[11px] font-mono text-zinc-600 pr-2 border-r border-zinc-200">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <Globe2 className="h-3.5 w-3.5 text-blue-600" />
-            <span>INMAA • LKCMB</span>
-          </div>
-
-          <button
-            onClick={() => onNavigate('quote', 'NEXUS // REQUEST QUOTATION')}
-            className="rounded-full bg-[#111113] hover:bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors flex items-center gap-1.5 group"
-          >
-            <span>Request Quote</span>
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
-        </div>
+        <button
+          onClick={() => onNavigate('quote')}
+          className="rounded-lg bg-[#0B1F3A] hover:bg-[#132F54] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors"
+        >
+          Get Freight Quote
+        </button>
       </div>
-    </motion.header>
+    </header>
   );
 }
