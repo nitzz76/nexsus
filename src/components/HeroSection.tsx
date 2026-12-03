@@ -8,12 +8,10 @@ import {
   Ship,
   Truck,
 } from 'lucide-react';
-import { GlobalNetworkMap } from './GlobalNetworkMap';
+import { COMPANY_INFO } from '../data/logisticsData';
 import type { NavSectionId } from './Navbar';
 
 interface HeroSectionProps {
-  activeHubId: string;
-  onSelectHub: (id: string) => void;
   onNavigate: (id: NavSectionId) => void;
 }
 
@@ -63,11 +61,7 @@ const METRICS = [
   { label: 'Operations Desk', value: '24 / 7', sub: 'Chennai & Colombo' },
 ];
 
-export function HeroSection({
-  activeHubId,
-  onSelectHub,
-  onNavigate,
-}: HeroSectionProps) {
+export function HeroSection({ onNavigate }: HeroSectionProps) {
   const [trackingInput, setTrackingInput] = useState('NX-884210');
   const [trackedResult, setTrackedResult] = useState(SAMPLE_TRACKING['NX-884210']);
   const [notFound, setNotFound] = useState(false);
@@ -84,7 +78,7 @@ export function HeroSection({
   };
 
   return (
-    <section id="hero" className="bg-white border-b border-slate-200 py-12 lg:py-16">
+    <section className="bg-white py-10 lg:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Executive Positioning + Shipment Tracker */}
@@ -181,13 +175,31 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right Column: Lightweight Global Network Map + Core Modes */}
+          {/* Right Column: Real Freight Photography + Core Modes */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="h-[320px] sm:h-[380px]">
-              <GlobalNetworkMap
-                activeHubId={activeHubId}
-                onSelectHub={onSelectHub}
+            <div className="relative h-[320px] sm:h-[380px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+              <img
+                src={COMPANY_INFO.heroImage}
+                alt="International container shipping port operations"
+                className="w-full h-full object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/80 via-[#0B1F3A]/15 to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 text-white flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-sky-300">
+                    Chennai (INMAA) • Colombo (LKCMB)
+                  </div>
+                  <div className="font-display text-lg font-bold">
+                    Port-to-Port &amp; Door-to-Door Global Cargo
+                  </div>
+                </div>
+                <button
+                  onClick={() => onNavigate('network')}
+                  className="rounded-lg bg-white/95 hover:bg-white text-[#0B1F3A] px-3.5 py-1.5 text-xs font-semibold transition-colors"
+                >
+                  View Trade Corridors →
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

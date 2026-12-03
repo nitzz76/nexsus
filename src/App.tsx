@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Navbar, type NavSectionId } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -11,33 +11,9 @@ export function App() {
   const [activeHubId, setActiveHubId] = useState<string>('chennai');
   const [preselectedService, setPreselectedService] = useState<string | undefined>(undefined);
 
-  useEffect(() => {
-    const sections: NavSectionId[] = ['hero', 'services', 'network', 'quote'];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id as NavSectionId);
-          }
-        }
-      },
-      { threshold: 0.35 }
-    );
-
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
   const handleNavigate = useCallback((id: NavSectionId) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
     setActiveSection(id);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
   const handleSelectServiceQuote = useCallback(
@@ -49,24 +25,30 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen flex flex-col bg-white text-slate-900">
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
 
-      <main>
-        <HeroSection
-          activeHubId={activeHubId}
-          onSelectHub={setActiveHubId}
-          onNavigate={handleNavigate}
-        />
+      <main className="flex-1">
+        <div key={activeSection} className="view-slide-in">
+          {activeSection === 'hero' && (
+            <HeroSection onNavigate={handleNavigate} />
+          )}
 
-        <ServicesSection onSelectServiceQuote={handleSelectServiceQuote} />
+          {activeSection === 'services' && (
+            <ServicesSection onSelectServiceQuote={handleSelectServiceQuote} />
+          )}
 
-        <NetworkExplorerSection
-          activeHubId={activeHubId}
-          onSelectHub={setActiveHubId}
-        />
+          {activeSection === 'network' && (
+            <NetworkExplorerSection
+              activeHubId={activeHubId}
+              onSelectHub={setActiveHubId}
+            />
+          )}
 
-        <QuoteSection preselectedService={preselectedService} />
+          {activeSection === 'quote' && (
+            <QuoteSection preselectedService={preselectedService} />
+          )}
+        </div>
       </main>
 
       <FooterSection onNavigate={handleNavigate} />

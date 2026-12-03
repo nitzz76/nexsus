@@ -20,17 +20,17 @@ interface ServicesSectionProps {
 function ServiceIcon({ id }: { id: string }) {
   switch (id) {
     case 'air-freight':
-      return <Plane className="h-5 w-5" />;
+      return <Plane className="h-4 w-4" />;
     case 'ocean-freight':
-      return <Ship className="h-5 w-5" />;
+      return <Ship className="h-4 w-4" />;
     case 'road-trucking':
-      return <Truck className="h-5 w-5" />;
+      return <Truck className="h-4 w-4" />;
     case 'customs-clearance':
-      return <FileCheck2 className="h-5 w-5" />;
+      return <FileCheck2 className="h-4 w-4" />;
     case 'warehousing':
-      return <Box className="h-5 w-5" />;
+      return <Box className="h-4 w-4" />;
     default:
-      return <PackageCheck className="h-5 w-5" />;
+      return <PackageCheck className="h-4 w-4" />;
   }
 }
 
@@ -38,12 +38,9 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
   return (
-    <section
-      id="services"
-      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-slate-50 border-b border-slate-200"
-    >
+    <section className="py-10 lg:py-14 px-4 sm:px-6 lg:px-10 bg-slate-50">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <span className="font-mono text-xs tracking-[0.18em] text-[#0369A1] uppercase font-medium">
               01 // Core Logistics Divisions
@@ -62,28 +59,36 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
             <article
               key={service.id}
               onClick={() => setSelectedService(service)}
-              className="group cursor-pointer rounded-xl bg-white border border-slate-200 p-6 flex flex-col justify-between hover:border-[#0369A1] transition-colors"
+              className="group cursor-pointer rounded-xl bg-white border border-slate-200 overflow-hidden flex flex-col justify-between hover:border-[#0369A1] transition-colors"
             >
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-[#0B1F3A] group-hover:bg-[#0B1F3A] group-hover:text-white transition-colors">
-                    <ServiceIcon id={service.id} />
+                <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                  <img
+                    src={service.imageUrl}
+                    alt={service.imageAlt}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <span className="absolute top-3 right-3 rounded-md bg-white/95 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0B1F3A]">
+                    {service.code}
                   </span>
-                  <span className="font-mono text-xs text-slate-400">{service.code}</span>
                 </div>
 
-                <div className="mt-5 font-mono text-[11px] uppercase tracking-wider text-[#0369A1] font-medium">
-                  {service.sla}
+                <div className="p-6">
+                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#0369A1] font-medium">
+                    <ServiceIcon id={service.id} />
+                    <span>{service.sla}</span>
+                  </div>
+                  <h3 className="mt-2 font-display text-lg font-bold text-[#0B1F3A]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                    {service.description}
+                  </p>
                 </div>
-                <h3 className="mt-1.5 font-display text-lg font-bold text-[#0B1F3A]">
-                  {service.title}
-                </h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  {service.description}
-                </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0B1F3A]">
+              <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0B1F3A]">
                 <span>View Operational Scope</span>
                 <ArrowUpRight className="h-4 w-4 text-[#0369A1]" />
               </div>
@@ -100,64 +105,65 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-xl bg-white border border-slate-200 shadow-xl p-6 sm:p-8"
+            className="w-full max-w-xl rounded-xl bg-white border border-slate-200 shadow-xl overflow-hidden"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B1F3A] text-white">
-                  <ServiceIcon id={selectedService.id} />
-                </span>
-                <div>
-                  <div className="font-mono text-xs text-[#0369A1] font-medium">
-                    {selectedService.code} • {selectedService.sla}
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-[#0B1F3A]">
-                    {selectedService.title}
-                  </h3>
-                </div>
-              </div>
+            <div className="relative h-48 w-full bg-slate-100">
+              <img
+                src={selectedService.imageUrl}
+                alt={selectedService.imageAlt}
+                className="w-full h-full object-cover"
+              />
               <button
                 onClick={() => setSelectedService(null)}
                 aria-label="Close modal"
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+                className="absolute top-3 right-3 rounded-full bg-white/95 p-2 text-slate-700 hover:text-slate-950 shadow-sm"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-              {selectedService.description}
-            </p>
+            <div className="p-6 sm:p-8">
+              <div className="font-mono text-xs text-[#0369A1] font-medium">
+                {selectedService.code} • {selectedService.sla}
+              </div>
+              <h3 className="mt-1 font-display text-xl font-bold text-[#0B1F3A]">
+                {selectedService.title}
+              </h3>
 
-            <div className="mt-5 space-y-2">
-              {selectedService.highlights.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-2.5 rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800"
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                {selectedService.description}
+              </p>
+
+              <div className="mt-5 space-y-2">
+                {selectedService.highlights.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-2.5 rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800"
+                  >
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0369A1]" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 flex justify-end gap-3">
+                <button
+                  onClick={() => setSelectedService(null)}
+                  className="rounded-lg px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-900"
                 >
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0369A1]" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 flex justify-end gap-3">
-              <button
-                onClick={() => setSelectedService(null)}
-                className="rounded-lg px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-900"
-              >
-                Close
-              </button>
-              <button
-                onClick={() => {
-                  const title = selectedService.title;
-                  setSelectedService(null);
-                  onSelectServiceQuote(title, 'quote');
-                }}
-                className="rounded-lg bg-[#0B1F3A] hover:bg-[#132F54] px-5 py-2 text-xs font-semibold text-white"
-              >
-                Request Quotation
-              </button>
+                  Close
+                </button>
+                <button
+                  onClick={() => {
+                    const title = selectedService.title;
+                    setSelectedService(null);
+                    onSelectServiceQuote(title, 'quote');
+                  }}
+                  className="rounded-lg bg-[#0B1F3A] hover:bg-[#132F54] px-5 py-2 text-xs font-semibold text-white"
+                >
+                  Request Quotation
+                </button>
+              </div>
             </div>
           </div>
         </div>

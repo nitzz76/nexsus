@@ -11,7 +11,6 @@
     background-color: #ffffff;
     color: #0f172a;
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
   }
 
   body {
@@ -27,6 +26,22 @@
   .font-mono {
     font-family: var(--font-mono);
   }
+}
+
+/* Lightweight CSS Slide-In Transition for Top-Nav View Switching */
+@keyframes slideInView {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.view-slide-in {
+  animation: slideInView 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Clean custom scrollbar */

@@ -1,6 +1,5 @@
 import { Clock, Globe, MapPin, Route } from 'lucide-react';
 import { TRADE_HUBS } from '../data/logisticsData';
-import { GlobalNetworkMap } from './GlobalNetworkMap';
 
 interface NetworkExplorerSectionProps {
   activeHubId: string;
@@ -14,7 +13,7 @@ export function NetworkExplorerSection({
   const activeHub = TRADE_HUBS.find((h) => h.id === activeHubId) ?? TRADE_HUBS[0];
 
   return (
-    <section id="network" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 bg-white border-b border-slate-200">
+    <section className="py-10 lg:py-14 px-4 sm:px-6 lg:px-10 bg-white">
       <div className="mx-auto max-w-7xl space-y-10">
         <div>
           <span className="font-mono text-xs tracking-[0.18em] text-[#0369A1] uppercase font-medium">
@@ -26,8 +25,20 @@ export function NetworkExplorerSection({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
-          <div className="lg:col-span-6 h-[320px] sm:h-[360px]">
-            <GlobalNetworkMap activeHubId={activeHubId} onSelectHub={onSelectHub} />
+          {/* Real Port / Hub Photography */}
+          <div className="lg:col-span-6 h-[300px] sm:h-[360px] relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+            <img
+              src={activeHub.imageUrl}
+              alt={`${activeHub.name} freight hub operations`}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/80 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4 text-white">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-sky-300">
+                {activeHub.country} • {activeHub.portCode}
+              </div>
+              <div className="font-display text-xl font-bold">{activeHub.name}</div>
+            </div>
           </div>
 
           <div className="lg:col-span-6 space-y-5">

@@ -6,8 +6,8 @@ export interface ServiceItem {
   description: string;
   highlights: string[];
   sla: string;
-  shaderKey: 'particle' | 'flow' | 'constellation' | 'vortex' | 'topo' | 'amber';
-  accent: string;
+  imageUrl: string;
+  imageAlt: string;
 }
 
 export interface TradeHub {
@@ -22,6 +22,7 @@ export interface TradeHub {
   frequency: string;
   customsSla: string;
   activeCorridors: string[];
+  imageUrl: string;
 }
 
 export const COMPANY_INFO = {
@@ -33,6 +34,10 @@ export const COMPANY_INFO = {
   hqAddress:
     '290, Narasimman St, Dandeeswarar Nagar, Rose Avenue, Pallikaranai, Chennai, Tamil Nadu 600100, India',
   colomboOffice: 'Colombo Maritime & Air Cargo Desk, Sri Lanka',
+  heroImage:
+    'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1400&q=80',
+  portImage:
+    'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1400&q=80',
 };
 
 export const SERVICES: ServiceItem[] = [
@@ -49,8 +54,9 @@ export const SERVICES: ServiceItem[] = [
       'Real-Time AWB Milestone Telemetry',
     ],
     sla: '24–72h Global Transit',
-    shaderKey: 'constellation',
-    accent: '#38bdf8',
+    imageUrl:
+      'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Commercial cargo aircraft in flight',
   },
   {
     id: 'ocean-freight',
@@ -65,8 +71,9 @@ export const SERVICES: ServiceItem[] = [
       'Out-of-Gauge & Project Cargo Chartering',
     ],
     sla: '99.2% Schedule Reliability',
-    shaderKey: 'flow',
-    accent: '#22d3ee',
+    imageUrl:
+      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Container vessel loaded at international seaport',
   },
   {
     id: 'road-trucking',
@@ -81,8 +88,9 @@ export const SERVICES: ServiceItem[] = [
       'Port Drayage & Factory Stuffing',
     ],
     sla: 'Zero-Delay Port Gate-In',
-    shaderKey: 'topo',
-    accent: '#818cf8',
+    imageUrl:
+      'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Heavy freight transport truck on highway',
   },
   {
     id: 'customs-clearance',
@@ -97,8 +105,9 @@ export const SERVICES: ServiceItem[] = [
       'FSSAI, PQ, AQ & Phytosanitary Desk',
     ],
     sla: '< 6h Document Turnaround',
-    shaderKey: 'particle',
-    accent: '#34d399',
+    imageUrl:
+      'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Port container terminal and customs inspection yard',
   },
   {
     id: 'warehousing',
@@ -113,8 +122,9 @@ export const SERVICES: ServiceItem[] = [
       'Multi-SKU Export Consolidation',
     ],
     sla: '24/7 CCTV & WMS Sync',
-    shaderKey: 'vortex',
-    accent: '#a78bfa',
+    imageUrl:
+      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Modern distribution warehouse with racked pallets',
   },
   {
     id: 'packing-crating',
@@ -129,8 +139,9 @@ export const SERVICES: ServiceItem[] = [
       'Certified Export Fumigation & Pest Control',
     ],
     sla: '100% Export Survey Pass',
-    shaderKey: 'amber',
-    accent: '#f59e0b',
+    imageUrl:
+      'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Export cargo pallets and crating operations',
   },
 ];
 
@@ -147,6 +158,8 @@ export const TRADE_HUBS: TradeHub[] = [
     frequency: 'Daily Air & Sea Departures',
     customsSla: 'ICEGATE Priority Desk',
     activeCorridors: ['Colombo', 'Singapore', 'Dubai', 'Rotterdam'],
+    imageUrl:
+      'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'colombo',
@@ -160,6 +173,8 @@ export const TRADE_HUBS: TradeHub[] = [
     frequency: '3x Daily Feeder + Air',
     customsSla: '4h Transshipment Release',
     activeCorridors: ['Chennai', 'Dubai', 'Singapore', 'Europe'],
+    imageUrl:
+      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'singapore',
@@ -173,6 +188,8 @@ export const TRADE_HUBS: TradeHub[] = [
     frequency: 'Daily Mainline Vessel',
     customsSla: 'TradeNet Instant',
     activeCorridors: ['Chennai', 'Colombo', 'Tokyo', 'Sydney'],
+    imageUrl:
+      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'dubai',
@@ -186,6 +203,8 @@ export const TRADE_HUBS: TradeHub[] = [
     frequency: 'Daily Air + 4x Weekly Sea',
     customsSla: 'Mirsal-2 Pre-Clearance',
     activeCorridors: ['Chennai', 'Colombo', 'Rotterdam', 'Riyadh'],
+    imageUrl:
+      'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'rotterdam',
@@ -199,6 +218,8 @@ export const TRADE_HUBS: TradeHub[] = [
     frequency: '3x Weekly Direct Loop',
     customsSla: 'EU ICS2 Pre-Arrival',
     activeCorridors: ['Chennai', 'Dubai', 'Hamburg', 'London'],
+    imageUrl:
+      'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'los-angeles',
@@ -212,5 +233,7 @@ export const TRADE_HUBS: TradeHub[] = [
     frequency: '2x Weekly Express Loop',
     customsSla: 'AMS / ISF Automated',
     activeCorridors: ['Chennai', 'Singapore', 'New York'],
+    imageUrl:
+      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80',
   },
 ];

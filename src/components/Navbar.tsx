@@ -9,7 +9,7 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
-  { id: 'hero', label: 'Overview & Track' },
+  { id: 'hero', label: 'Overview' },
   { id: 'services', label: 'Services' },
   { id: 'network', label: 'Global Network' },
   { id: 'quote', label: 'Request Quote' },
@@ -71,8 +71,8 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 onClick={() => onNavigate(item.id)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-slate-100 text-[#0B1F3A] font-semibold'
-                    : 'text-slate-600 hover:text-[#0B1F3A] hover:bg-slate-50'
+                    ? 'bg-[#0B1F3A] text-white font-semibold'
+                    : 'text-slate-600 hover:text-[#0B1F3A] hover:bg-slate-100'
                 }`}
               >
                 {item.label}
@@ -83,10 +83,30 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
         <button
           onClick={() => onNavigate('quote')}
-          className="rounded-lg bg-[#0B1F3A] hover:bg-[#132F54] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors"
+          className="rounded-lg bg-[#0369A1] hover:bg-[#025683] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors"
         >
           Get Freight Quote
         </button>
+      </div>
+
+      {/* Mobile Navigation Tabs */}
+      <div className="md:hidden border-t border-slate-100 px-4 py-2 flex items-center gap-1.5 overflow-x-auto bg-slate-50">
+        {NAV_ITEMS.map((item) => {
+          const isActive = activeSection === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => onNavigate(item.id)}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap ${
+                isActive
+                  ? 'bg-[#0B1F3A] text-white font-semibold'
+                  : 'bg-white text-slate-600 border border-slate-200'
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
       </div>
     </header>
   );
