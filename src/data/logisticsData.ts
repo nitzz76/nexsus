@@ -35,9 +35,9 @@ export const COMPANY_INFO = {
     '290, Narasimman St, Dandeeswarar Nagar, Rose Avenue, Pallikaranai, Chennai, Tamil Nadu 600100, India',
   colomboOffice: 'Colombo Maritime & Air Cargo Desk, Sri Lanka',
   heroImage:
-    'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1400&q=80',
+    'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=75&fm=webp',
   portImage:
-    'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1400&q=80',
+    'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=75&fm=webp',
 };
 
 export const SERVICES: ServiceItem[] = [
@@ -55,7 +55,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     sla: '24–72h Global Transit',
     imageUrl:
-      'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=700&q=75&fm=webp',
     imageAlt: 'Commercial cargo aircraft in flight',
   },
   {
@@ -72,7 +72,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     sla: '99.2% Schedule Reliability',
     imageUrl:
-      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=700&q=75&fm=webp',
     imageAlt: 'Container vessel loaded at international seaport',
   },
   {
@@ -89,7 +89,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     sla: 'Zero-Delay Port Gate-In',
     imageUrl:
-      'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=700&q=75&fm=webp',
     imageAlt: 'Heavy freight transport truck on highway',
   },
   {
@@ -106,7 +106,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     sla: '< 6h Document Turnaround',
     imageUrl:
-      'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=700&q=75&fm=webp',
     imageAlt: 'Port container terminal and customs inspection yard',
   },
   {
@@ -123,7 +123,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     sla: '24/7 CCTV & WMS Sync',
     imageUrl:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=75&fm=webp',
     imageAlt: 'Modern distribution warehouse with racked pallets',
   },
   {
@@ -140,7 +140,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     sla: '100% Export Survey Pass',
     imageUrl:
-      'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=700&q=75&fm=webp',
     imageAlt: 'Export cargo pallets and crating operations',
   },
 ];
@@ -159,7 +159,7 @@ export const TRADE_HUBS: TradeHub[] = [
     customsSla: 'ICEGATE Priority Desk',
     activeCorridors: ['Colombo', 'Singapore', 'Dubai', 'Rotterdam'],
     imageUrl:
-      'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=75&fm=webp',
   },
   {
     id: 'colombo',
@@ -174,7 +174,7 @@ export const TRADE_HUBS: TradeHub[] = [
     customsSla: '4h Transshipment Release',
     activeCorridors: ['Chennai', 'Dubai', 'Singapore', 'Europe'],
     imageUrl:
-      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=75&fm=webp',
   },
   {
     id: 'singapore',
@@ -189,7 +189,7 @@ export const TRADE_HUBS: TradeHub[] = [
     customsSla: 'TradeNet Instant',
     activeCorridors: ['Chennai', 'Colombo', 'Tokyo', 'Sydney'],
     imageUrl:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=75&fm=webp',
   },
   {
     id: 'dubai',
@@ -204,7 +204,7 @@ export const TRADE_HUBS: TradeHub[] = [
     customsSla: 'Mirsal-2 Pre-Clearance',
     activeCorridors: ['Chennai', 'Colombo', 'Rotterdam', 'Riyadh'],
     imageUrl:
-      'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=800&q=75&fm=webp',
   },
   {
     id: 'rotterdam',
@@ -219,7 +219,7 @@ export const TRADE_HUBS: TradeHub[] = [
     customsSla: 'EU ICS2 Pre-Arrival',
     activeCorridors: ['Chennai', 'Dubai', 'Hamburg', 'London'],
     imageUrl:
-      'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=75&fm=webp',
   },
   {
     id: 'los-angeles',
@@ -234,6 +234,6 @@ export const TRADE_HUBS: TradeHub[] = [
     customsSla: 'AMS / ISF Automated',
     activeCorridors: ['Chennai', 'Singapore', 'New York'],
     imageUrl:
-      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=75&fm=webp',
   },
 ];

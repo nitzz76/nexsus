@@ -181,6 +181,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               <img
                 src={COMPANY_INFO.heroImage}
                 alt="International container shipping port operations"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/80 via-[#0B1F3A]/15 to-transparent" />

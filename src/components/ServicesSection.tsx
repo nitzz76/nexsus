@@ -67,7 +67,8 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
                     src={service.imageUrl}
                     alt={service.imageAlt}
                     loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    decoding="async"
+                    className="w-full h-full object-cover"
                   />
                   <span className="absolute top-3 right-3 rounded-md bg-white/95 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0B1F3A]">
                     {service.code}
@@ -101,7 +102,7 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
       {selectedService && (
         <div
           onClick={() => setSelectedService(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55"
         >
           <div
             onClick={(e) => e.stopPropagation()}
