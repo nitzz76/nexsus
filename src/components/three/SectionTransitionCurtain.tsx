@@ -12,7 +12,7 @@ export function SectionTransitionCurtain({
 }: SectionTransitionCurtainProps) {
   return (
     <>
-      {/* Initial ThreeUI Uplink Boot Sequence */}
+      {/* Initial Brand Loader */}
       <AnimatePresence>
         {isBooting && (
           <motion.div
@@ -20,13 +20,13 @@ export function SectionTransitionCurtain({
             initial={{ opacity: 1 }}
             exit={{
               opacity: 0,
-              scale: 1.03,
-              filter: 'blur(12px)',
-              transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+              scale: 1.02,
+              filter: 'blur(10px)',
+              transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
             }}
             className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white"
           >
-            <div className="relative w-64 h-64 rounded-full overflow-hidden border border-sky-500/20 bg-slate-950 shadow-[0_20px_70px_rgba(14,165,233,0.18)]">
+            <div className="relative w-52 h-52 rounded-full overflow-hidden border border-slate-200 bg-[#0B1F3A] shadow-[0_20px_60px_rgba(11,31,58,0.16)]">
               <UplinkLoader className="w-full h-full" />
             </div>
             <motion.div
@@ -35,18 +35,18 @@ export function SectionTransitionCurtain({
               transition={{ delay: 0.15, duration: 0.5 }}
               className="mt-6 text-center"
             >
-              <p className="font-mono text-xs tracking-[0.35em] text-sky-600 uppercase">
-                Nexus Global Uplink
+              <p className="font-mono text-[11px] tracking-[0.28em] text-[#0369A1] uppercase font-medium">
+                Nexus Logistics &amp; Export Pvt Ltd
               </p>
-              <p className="mt-2 font-display text-lg font-semibold text-slate-900 tracking-wide">
-                INMAA • LKCMB • 120+ Ports
+              <p className="mt-1.5 font-display text-base font-semibold text-[#0B1F3A] tracking-tight">
+                Chennai • Colombo • Global Trade
               </p>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Smooth Radial White-Glass Sweep for Navigation Transitions */}
+      {/* Smooth Radial Sweep for Navigation Transitions */}
       <AnimatePresence>
         {transitionLabel && (
           <motion.div
@@ -60,10 +60,10 @@ export function SectionTransitionCurtain({
                 'circle(150% at 50% 50%)',
               ],
             }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none fixed inset-0 z-[80] flex items-center justify-center bg-gradient-to-br from-white/95 via-sky-50/90 to-slate-100/95 backdrop-blur-md"
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none fixed inset-0 z-[80] flex items-center justify-center bg-gradient-to-br from-white/95 via-slate-50/92 to-sky-50/95 backdrop-blur-md"
           >
-            <span className="font-mono text-xs tracking-[0.4em] text-sky-700 uppercase">
+            <span className="font-mono text-xs tracking-[0.32em] text-[#0B1F3A] uppercase font-medium">
               {transitionLabel}
             </span>
           </motion.div>

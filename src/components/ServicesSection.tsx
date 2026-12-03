@@ -29,17 +29,17 @@ interface ServicesSectionProps {
 function ServiceShaderBackdrop({ shaderKey }: { shaderKey: ServiceItem['shaderKey'] }) {
   switch (shaderKey) {
     case 'constellation':
-      return <ConstellationField mode="light" speed={0.75} opacity={0.45} className="w-full h-full" />;
+      return <ConstellationField mode="light" speed={0.55} opacity={0.35} className="w-full h-full" />;
     case 'flow':
-      return <FlowField mode="light" speed={0.8} opacity={0.45} className="w-full h-full" />;
+      return <FlowField mode="light" speed={0.6} opacity={0.35} className="w-full h-full" />;
     case 'topo':
-      return <TopoField className="w-full h-full opacity-25" />;
+      return <TopoField className="w-full h-full opacity-20" />;
     case 'particle':
-      return <ParticleNetwork mode="light" speed={0.75} opacity={0.45} className="w-full h-full" />;
+      return <ParticleNetwork mode="light" speed={0.55} opacity={0.35} className="w-full h-full" />;
     case 'vortex':
-      return <FluxVortex mode="light" speed={0.75} opacity={0.45} className="w-full h-full" />;
+      return <FluxVortex mode="light" speed={0.55} opacity={0.35} className="w-full h-full" />;
     case 'amber':
-      return <AmberHalftone mode="light" speed={0.75} opacity={0.4} className="w-full h-full" />;
+      return <AmberHalftone mode="light" speed={0.55} opacity={0.3} className="w-full h-full" />;
   }
 }
 
@@ -66,7 +66,7 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
   return (
     <section
       id="services"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-10 overflow-hidden bg-slate-50/70"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-10 overflow-hidden bg-slate-50/75"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
@@ -78,28 +78,26 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
         >
           <div>
-            <span className="font-mono text-xs tracking-[0.28em] text-sky-600 uppercase font-medium">
-              01 // Integrated Supply Chain
+            <span className="font-mono text-xs tracking-[0.22em] text-[#0369A1] uppercase font-medium">
+              01 // Core Capabilities
             </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-950 tracking-tight">
-              Six Pillars of{' '}
-              <span className="bg-gradient-to-r from-sky-600 to-indigo-600 bg-clip-text text-transparent">
-                Global Cargo
-              </span>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3A] tracking-tight">
+              Comprehensive{' '}
+              <span className="text-[#0369A1]">Freight &amp; Export</span> Solutions
             </h2>
           </div>
           <p className="max-w-md text-sm sm:text-base text-slate-600 leading-relaxed">
-            Every shipment is backed by ThreeUI-grade live operational precision—hover any division to ignite its WebGL telemetry field or click for full SLA specs.
+            Six specialized logistics divisions engineered for regulatory compliance, cargo security, and predictable global transit schedules.
           </p>
         </motion.div>
 
-        {/* 6 Interactive 3D-Tilt Shader Cards */}
+        {/* 6 Interactive Service Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 perspective-1200">
           {SERVICES.map((service, idx) => (
             <motion.article
               key={service.id}
               layoutId={`service-card-${service.id}`}
-              initial={{ opacity: 0, y: 28, rotateX: 8 }}
+              initial={{ opacity: 0, y: 28, rotateX: 6 }}
               whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
@@ -107,32 +105,32 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
                 delay: idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              whileHover={{ y: -6, scale: 1.012 }}
+              whileHover={{ y: -5, scale: 1.01 }}
               onClick={() => setSelectedService(service)}
-              className="group relative cursor-pointer overflow-hidden rounded-3xl glass-panel p-7 flex flex-col justify-between min-h-[340px] transition-all hover:border-sky-400/60 hover:shadow-[0_24px_60px_-15px_rgba(14,165,233,0.18)]"
+              className="group relative cursor-pointer overflow-hidden rounded-3xl glass-panel p-7 flex flex-col justify-between min-h-[340px] transition-all hover:border-[#0369A1]/40 hover:shadow-[0_22px_50px_-15px_rgba(11,31,58,0.14)]"
             >
-              {/* ThreeUI Light WebGL Shader Backdrop */}
-              <div className="pointer-events-none absolute inset-0 opacity-20 group-hover:opacity-65 transition-opacity duration-500">
+              {/* Subtle Atmospheric Backdrop */}
+              <div className="pointer-events-none absolute inset-0 opacity-12 group-hover:opacity-45 transition-opacity duration-500">
                 <ServiceShaderBackdrop shaderKey={service.shaderKey} />
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-white/85 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-white/90 to-white/60" />
 
               {/* Top Row */}
               <div className="relative z-10 flex items-center justify-between">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-50 border border-sky-200 text-sky-600 group-hover:bg-sky-600 group-hover:text-white group-hover:border-sky-600 transition-all">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 border border-slate-200 text-[#0B1F3A] group-hover:bg-[#0B1F3A] group-hover:text-white group-hover:border-[#0B1F3A] transition-all">
                   <ServiceIcon id={service.id} />
                 </span>
-                <span className="font-mono text-[11px] tracking-widest text-slate-400 group-hover:text-sky-600 transition-colors">
+                <span className="font-mono text-[11px] tracking-widest text-slate-400 group-hover:text-[#0369A1] transition-colors">
                   {service.code}
                 </span>
               </div>
 
               {/* Body */}
               <div className="relative z-10 mt-8">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-sky-600 font-medium">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[#0369A1] font-medium">
                   {service.sla}
                 </div>
-                <h3 className="mt-2 font-display text-xl font-bold text-slate-950 group-hover:text-sky-700 transition-colors">
+                <h3 className="mt-2 font-display text-xl font-bold text-[#0B1F3A] group-hover:text-[#0369A1] transition-colors">
                   {service.title}
                 </h3>
                 <p className="mt-2.5 text-sm text-slate-600 leading-relaxed line-clamp-3">
@@ -141,9 +139,9 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
               </div>
 
               {/* Footer */}
-              <div className="relative z-10 mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-slate-700 group-hover:text-sky-700">
-                <span>Inspect Specifications</span>
-                <ArrowUpRight className="h-4 w-4 text-sky-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <div className="relative z-10 mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-slate-700 group-hover:text-[#0B1F3A]">
+                <span>View Service Scope</span>
+                <ArrowUpRight className="h-4 w-4 text-[#0369A1] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </motion.article>
           ))}
@@ -158,29 +156,29 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedService(null)}
-            className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md"
+            className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-[#0B1F3A]/35 backdrop-blur-md"
           >
             <motion.div
               layoutId={`service-card-${selectedService.id}`}
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-white border border-slate-200 shadow-2xl p-7 sm:p-9"
             >
-              <div className="pointer-events-none absolute inset-0 opacity-30">
+              <div className="pointer-events-none absolute inset-0 opacity-20">
                 <ServiceShaderBackdrop shaderKey={selectedService.shaderKey} />
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-white/95 to-white" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/80 via-white/95 to-white" />
 
               <div className="relative z-10">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 border border-sky-200 text-sky-700">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0B1F3A] text-white">
                       <ServiceIcon id={selectedService.id} />
                     </span>
                     <div>
-                      <span className="font-mono text-xs text-sky-600 font-medium">
+                      <span className="font-mono text-xs text-[#0369A1] font-medium">
                         {selectedService.code} • {selectedService.sla}
                       </span>
-                      <h3 className="font-display text-2xl font-bold text-slate-950">
+                      <h3 className="font-display text-2xl font-bold text-[#0B1F3A]">
                         {selectedService.title}
                       </h3>
                     </div>
@@ -200,14 +198,14 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
 
                 <div className="mt-6 space-y-3">
                   <div className="font-mono text-[11px] uppercase tracking-widest text-slate-500">
-                    Operational Capabilities
+                    Operational Scope &amp; Standards
                   </div>
                   {selectedService.highlights.map((item) => (
                     <div
                       key={item}
                       className="flex items-center gap-3 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-800"
                     >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-sky-600" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0369A1]" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -216,7 +214,7 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
                 <div className="mt-8 flex flex-wrap items-center justify-end gap-3">
                   <button
                     onClick={() => setSelectedService(null)}
-                    className="rounded-full px-5 py-2.5 text-xs font-medium text-slate-600 hover:text-slate-950 transition-colors"
+                    className="rounded-full px-5 py-2.5 text-xs font-medium text-slate-600 hover:text-[#0B1F3A] transition-colors"
                   >
                     Close
                   </button>
@@ -226,9 +224,9 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
                       setSelectedService(null);
                       onSelectServiceQuote(title, 'quote');
                     }}
-                    className="rounded-full bg-gradient-to-r from-sky-600 to-blue-700 px-6 py-2.5 text-xs font-semibold text-white shadow-[0_10px_25px_rgba(2,132,199,0.3)] hover:brightness-110 transition-all flex items-center gap-1.5"
+                    className="rounded-full bg-[#0B1F3A] hover:bg-[#132F54] px-6 py-2.5 text-xs font-semibold text-white shadow-sm transition-all flex items-center gap-1.5"
                   >
-                    <span>Quote This Service</span>
+                    <span>Request Quotation</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
                 </div>

@@ -11,10 +11,10 @@ interface HeroSectionProps {
 }
 
 const METRICS = [
-  { label: 'Global Port Network', value: '120+', sub: 'Air & Ocean Gateways' },
-  { label: 'Schedule Reliability', value: '99.2%', sub: 'On-Time SLA' },
-  { label: 'Customs Turnaround', value: '< 6 hrs', sub: 'ICEGATE Priority' },
-  { label: 'Core Hubs', value: 'INMAA • LKCMB', sub: 'Chennai & Colombo' },
+  { label: 'Global Port Coverage', value: '120+', sub: 'Air & Ocean Gateways' },
+  { label: 'Schedule Reliability', value: '99.2%', sub: 'Verified On-Time SLA' },
+  { label: 'Customs Clearance', value: '< 6 hrs', sub: 'ICEGATE Priority Desk' },
+  { label: 'Regional Headquarters', value: 'INMAA • LKCMB', sub: 'Chennai & Colombo' },
 ];
 
 export function HeroSection({
@@ -27,13 +27,13 @@ export function HeroSection({
       id="hero"
       className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-white pt-24 pb-12"
     >
-      {/* ThreeUI Light ParticleNetwork WebGL Backdrop */}
-      <div className="pointer-events-none absolute inset-0 opacity-45">
-        <ParticleNetwork mode="light" speed={0.6} className="w-full h-full" />
+      {/* Subtle ThreeUI Light ParticleNetwork Backdrop */}
+      <div className="pointer-events-none absolute inset-0 opacity-30">
+        <ParticleNetwork mode="light" speed={0.45} className="w-full h-full" />
       </div>
 
-      {/* Soft Studio Atmospheric Wash */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_42%,rgba(14,165,233,0.12),transparent_55%),radial-gradient(circle_at_15%_80%,rgba(59,130,246,0.08),transparent_45%)]" />
+      {/* Subtle Architectural Gradient Wash */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_42%,rgba(3,105,161,0.08),transparent_55%),radial-gradient(circle_at_15%_80%,rgba(11,31,58,0.05),transparent_45%)]" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left Editorial Content */}
@@ -44,9 +44,9 @@ export function HeroSection({
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="inline-flex items-center gap-2.5 glass-pill rounded-full px-4 py-1.5"
           >
-            <span className="h-2 w-2 rounded-full bg-sky-500 shadow-[0_0_8px_rgba(14,165,233,0.6)]" />
-            <span className="font-mono text-[11px] tracking-[0.2em] text-sky-700 uppercase font-medium">
-              Nexus Logistics & Export Pvt Ltd
+            <span className="h-2 w-2 rounded-full bg-[#0369A1]" />
+            <span className="font-mono text-[11px] tracking-[0.18em] text-[#0B1F3A] uppercase font-medium">
+              Nexus Logistics &amp; Export Pvt Ltd
             </span>
           </motion.div>
 
@@ -54,13 +54,10 @@ export function HeroSection({
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-950 leading-[1.05]"
+            className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-[#0B1F3A] leading-[1.08]"
           >
-            Precision{' '}
-            <span className="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              Global Freight
-            </span>{' '}
-            Across Air, Sea &amp; Land.
+            Global Freight Forwarding &amp;{' '}
+            <span className="text-[#0369A1]">Export Supply Chain.</span>
           </motion.h1>
 
           <motion.p
@@ -69,10 +66,10 @@ export function HeroSection({
             transition={{ duration: 0.75, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-xl text-base sm:text-lg text-slate-600 leading-relaxed"
           >
-            End-to-end international freight forwarding, customs brokerage, export crating, and bonded warehousing—engineered from our Chennai HQ and Colombo hub to 120+ global ports.
+            Integrated air freight, ocean container shipping, licensed customs brokerage, and export-grade warehousing—connecting India and Sri Lanka to 120+ international ports with end-to-end accountability.
           </motion.p>
 
-          {/* ThreeUI LiquidMetalButton + Glass CTA */}
+          {/* Primary & Secondary CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -83,35 +80,35 @@ export function HeroSection({
               <LiquidMetalButton
                 variant="pill"
                 text="Request Freight Quote"
-                onClick={() => onNavigate('quote', 'NEXUS // INSTANT QUOTE')}
+                onClick={() => onNavigate('quote', 'NEXUS LOGISTICS // REQUEST QUOTATION')}
               />
             </div>
 
             <button
-              onClick={() => onNavigate('network', 'NEXUS // GLOBAL CORRIDORS')}
-              className="glass-pill rounded-full px-6 py-3.5 text-sm font-semibold text-slate-800 hover:text-sky-700 hover:border-sky-400/70 transition-all flex items-center gap-2 group"
+              onClick={() => onNavigate('network', 'NEXUS LOGISTICS // TRADE CORRIDORS')}
+              className="glass-pill rounded-full px-6 py-3.5 text-sm font-semibold text-[#0B1F3A] hover:border-[#0369A1]/50 hover:text-[#0369A1] transition-all flex items-center gap-2 group"
             >
-              <Compass className="h-4 w-4 text-sky-600 transition-transform group-hover:rotate-45" />
-              <span>Explore 3D Earth Routes</span>
-              <ArrowDownRight className="h-4 w-4 text-slate-400 group-hover:text-sky-600 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              <Compass className="h-4 w-4 text-[#0369A1] transition-transform group-hover:rotate-45" />
+              <span>View Global Corridors</span>
+              <ArrowDownRight className="h-4 w-4 text-slate-400 group-hover:text-[#0369A1] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </button>
           </motion.div>
 
-          {/* Quick Mode Badges */}
+          {/* Core Capabilities Strip */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.35, duration: 0.7 }}
-            className="flex flex-wrap items-center gap-5 pt-2 text-xs text-slate-600 font-mono"
+            className="flex flex-wrap items-center gap-5 pt-2 text-xs text-slate-600 font-medium"
           >
             <span className="flex items-center gap-1.5">
-              <Plane className="h-3.5 w-3.5 text-sky-600" /> Air Cargo
+              <Plane className="h-3.5 w-3.5 text-[#0369A1]" /> Air Freight
             </span>
             <span className="flex items-center gap-1.5">
-              <Ship className="h-3.5 w-3.5 text-sky-600" /> FCL / LCL Ocean
+              <Ship className="h-3.5 w-3.5 text-[#0369A1]" /> Ocean FCL &amp; LCL
             </span>
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> Licensed Customs Desk
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" /> Licensed Customs Brokerage
             </span>
           </motion.div>
         </div>
@@ -128,20 +125,22 @@ export function HeroSection({
             scrollProgress={scrollProgress}
           />
 
-          {/* Floating Telemetry HUD Card */}
-          <div className="pointer-events-none absolute bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-72 glass-panel rounded-2xl p-4">
-            <div className="flex items-center justify-between text-[11px] font-mono text-sky-700 font-semibold">
-              <span>LIVE CORRIDOR TELEMETRY</span>
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
+          {/* Floating Network Card */}
+          <div className="pointer-events-none absolute bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-80 glass-panel rounded-2xl p-4">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#0369A1] font-semibold">
+              <span>ACTIVE TRADE NETWORK</span>
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
             </div>
-            <div className="mt-2 flex items-baseline justify-between">
-              <span className="font-display text-sm font-bold text-slate-900">
-                INMAA → LKCMB → GLOBAL
+            <div className="mt-1.5 flex items-baseline justify-between">
+              <span className="font-display text-sm font-bold text-[#0B1F3A]">
+                Chennai (INMAA) ↔ Colombo (LKCMB)
               </span>
-              <span className="font-mono text-xs font-semibold text-emerald-600">ACTIVE</span>
+              <span className="font-mono text-[11px] font-semibold text-emerald-700">
+                OPERATIONAL
+              </span>
             </div>
-            <p className="mt-1 text-[11px] text-slate-500">
-              Move cursor to orbit Planet Earth • Scroll to engage corridor view
+            <p className="mt-1 text-xs text-slate-500">
+              Interactive global freight network across Asia, Middle East, Europe &amp; Americas.
             </p>
           </div>
         </motion.div>
@@ -161,10 +160,10 @@ export function HeroSection({
               <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                 {m.label}
               </div>
-              <div className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-slate-950">
+              <div className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-[#0B1F3A]">
                 {m.value}
               </div>
-              <div className="mt-1 text-xs font-medium text-sky-600">{m.sub}</div>
+              <div className="mt-1 text-xs font-medium text-[#0369A1]">{m.sub}</div>
             </motion.div>
           ))}
         </div>
