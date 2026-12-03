@@ -89,9 +89,9 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
                 </div>
               </div>
 
-              <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0B1F3A]">
+              <div className="px-6 py-3.5 bg-[#0B1F3A] group-hover:bg-[#0369A1] text-white flex items-center justify-between text-xs font-semibold transition-colors">
                 <span>View Operational Scope</span>
-                <ArrowUpRight className="h-4 w-4 text-[#0369A1]" />
+                <ArrowUpRight className="h-4 w-4 text-sky-300 group-hover:text-white transition-colors" />
               </div>
             </article>
           ))}
