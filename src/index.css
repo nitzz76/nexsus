@@ -3,26 +3,33 @@
 
 @layer base {
   :root {
-    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --framo-bg: #ffffff;
+    --framo-surface: #f7f7f8;
+    --framo-ink: #111113;
+    --framo-muted: #52525b;
+    --framo-border: rgba(17, 17, 19, 0.09);
+    --framo-border-strong: rgba(17, 17, 19, 0.16);
+    --framo-accent: #2563eb;
+    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
   }
 
   html {
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: var(--framo-bg);
+    color: var(--framo-ink);
     font-family: var(--font-sans);
     scroll-behavior: auto;
   }
 
   body {
     overflow-x: hidden;
-    background: #ffffff;
+    background: var(--framo-bg);
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
 
   .font-mono {
@@ -30,25 +37,24 @@
   }
 }
 
-/* Executive Architectural Surfaces */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow:
-    0 18px 45px -16px rgba(11, 31, 58, 0.08),
-    0 2px 8px -2px rgba(11, 31, 58, 0.04);
+/* Framo Architectural Framed Surfaces */
+.framo-frame {
+  background: #ffffff;
+  border: 1px solid var(--framo-border);
+  box-shadow: 0 1px 2px rgba(17, 17, 19, 0.03);
 }
 
-.glass-pill {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  box-shadow:
-    0 6px 24px rgba(11, 31, 58, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+.framo-surface {
+  background: var(--framo-surface);
+  border: 1px solid var(--framo-border);
+}
+
+.framo-pill {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--framo-border);
+  box-shadow: 0 4px 20px rgba(17, 17, 19, 0.05);
 }
 
 /* Custom subtle scrollbar */
@@ -56,14 +62,14 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: #f7f7f8;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(11, 31, 58, 0.2);
+  background: rgba(17, 17, 19, 0.18);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(11, 31, 58, 0.4);
+  background: rgba(17, 17, 19, 0.36);
 }
 
 .perspective-1200 {
