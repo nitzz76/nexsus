@@ -1,6 +1,7 @@
-import { Anchor } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Anchor, Menu, X } from 'lucide-react';
 
-export type NavSectionId = 'hero' | 'services' | 'network' | 'quote';
+export type NavSectionId = 'hero' | 'vision' | 'services' | 'network' | 'quote';
 
 interface NavbarProps {
   activeSection: NavSectionId;
@@ -8,80 +9,136 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
-  { id: 'hero', label: 'Overview' },
+  { id: 'hero', label: 'Home' },
+  { id: 'vision', label: 'About Us' },
   { id: 'services', label: 'Services' },
   { id: 'network', label: 'Global Network' },
-  { id: 'quote', label: 'Request Quote' },
+  { id: 'quote', label: 'Freight Quote' },
 ];
 
 export function Navbar({ activeSection, onNavigate }: NavbarProps) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleNav = (id: NavSectionId) => {
+    setMobileOpen(false);
+    onNavigate(id);
+  };
+
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
-      {/* Main Navigation Bar */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? 'corporate-header-scrolled py-3' : 'corporate-header-light py-4'
+      }`}
+    >
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 flex items-center justify-between gap-4">
+        {/* Brand Logo */}
         <button
-          onClick={() => onNavigate('hero')}
+          onClick={() => handleNav('hero')}
           className="flex items-center gap-3 text-left"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0B1F3A] text-white">
-            <Anchor className="h-4 w-4" />
+          <span
+            className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors ${
+              scrolled ? 'bg-[#D4AF37] text-[#0a192f]' : 'bg-[#0b2133] text-white'
+            }`}
+          >
+            <Anchor className="h-5 w-5" />
           </span>
           <div>
-            <div className="font-display text-base font-bold text-[#0B1F3A] leading-none">
+            <div
+              className={`font-display text-base font-extrabold tracking-tight leading-none transition-colors ${
+                scrolled ? 'text-white' : 'text-[#0a192f]'
+              }`}
+            >
               NEXUS LOGISTICS
             </div>
-            <div className="font-mono text-[10px] tracking-[0.14em] text-slate-500 mt-0.5 uppercase">
+            <div
+              className={`font-mono text-[10px] tracking-[0.14em] mt-0.5 uppercase transition-colors ${
+                scrolled ? 'text-[#D4AF37]' : 'text-[#687887]'
+              }`}
+            >
               &amp; Export Pvt Ltd
             </div>
           </div>
         </button>
 
-        <nav className="hidden md:flex items-center gap-1">
+        {/* Desktop Nav Links (Uppercase Bold + Gold Underline) */}
+        <nav className="hidden lg:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}
-                onClick={() => onNavigate(item.id)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                onClick={() => handleNav(item.id)}
+                className={`relative px-3.5 py-2 text-[13px] font-bold uppercase tracking-[1px] transition-colors group ${
                   isActive
-                    ? 'bg-[#0B1F3A] text-white font-semibold'
-                    : 'text-slate-600 hover:text-[#0B1F3A] hover:bg-slate-100'
+                    ? 'text-[#D4AF37]'
+                    : scrolled
+                      ? 'text-white hover:text-[#D4AF37]'
+                      : 'text-[#0a192f] hover:text-[#D4AF37]'
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                <span
+                  className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#D4AF37] transition-all duration-300 ${
+                    isActive ? 'w-3/5' : 'w-0 group-hover:w-3/5'
+                  }`}
+                />
               </button>
             );
           })}
         </nav>
 
-        <button
-          onClick={() => onNavigate('quote')}
-          className="rounded-lg bg-[#0369A1] hover:bg-[#025683] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors"
-        >
-          Get Freight Quote
-        </button>
+        {/* Gold Outline Pill CTA + Mobile Toggle */}
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => handleNav('quote')}
+            className="hidden sm:inline-flex items-center justify-center rounded-full border-[1.5px] border-[#D4AF37] px-6 py-2 text-[13px] font-bold uppercase tracking-[1px] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0a192f] transition-all shadow-[0_0_15px_rgba(212,175,55,0.12)] hover:shadow-[0_0_24px_rgba(212,175,55,0.35)]"
+          >
+            Request Quote
+          </button>
+
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            onClick={() => setMobileOpen((v) => !v)}
+            className={`lg:hidden rounded-lg p-2 border transition-colors ${
+              scrolled
+                ? 'border-white/30 text-white'
+                : 'border-[#0a192f]/30 text-[#0a192f]'
+            }`}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Navigation Tabs */}
-      <div className="md:hidden border-t border-slate-100 px-4 py-2 flex items-center gap-1.5 overflow-x-auto bg-slate-50">
-        {NAV_ITEMS.map((item) => {
-          const isActive = activeSection === item.id;
-          return (
+      {/* Mobile Dropdown */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-[#0a192f] border-t border-white/10 px-4 py-4 space-y-2">
+          {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
-              onClick={() => onNavigate(item.id)}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap ${
-                isActive
-                  ? 'bg-[#0B1F3A] text-white font-semibold'
-                  : 'bg-white text-slate-600 border border-slate-200'
+              onClick={() => handleNav(item.id)}
+              className={`block w-full text-left px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider ${
+                activeSection === item.id
+                  ? 'bg-[#D4AF37] text-[#0a192f]'
+                  : 'text-white hover:bg-white/10'
               }`}
             >
               {item.label}
             </button>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
     </header>
   );
 }
