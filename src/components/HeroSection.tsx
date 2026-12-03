@@ -6,10 +6,10 @@ import {
   ChevronRight,
   PackageSearch,
 } from 'lucide-react';
-import type { NavSectionId } from './Navbar';
+import type { NavPageId } from './Navbar';
 
 interface HeroSectionProps {
-  onNavigate: (id: NavSectionId) => void;
+  onNavigate: (id: NavPageId) => void;
 }
 
 const HERO_SLIDES = [
@@ -115,15 +115,15 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       id="hero"
       className="relative pt-28 pb-16 lg:pt-32 lg:pb-20 bg-[#0b2133] text-white overflow-hidden"
     >
-      {/* Subtle Corporate Maritime Background Image with Deep Navy Overlay */}
+      {/* Corporate Maritime Background Image with Semi-Transparent Navy Overlay */}
       <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-20"
+        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-45"
         style={{
           backgroundImage:
             "url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=70&fm=webp')",
         }}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0a192f] via-[#0b2133]/92 to-[#123c56]/85" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0a192f]/85 via-[#0b2133]/65 to-[#123c56]/50" />
 
       <div className="relative z-10 mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -145,7 +145,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             {/* Primary Gold & Outline Buttons */}
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <button
-                onClick={() => onNavigate('quote')}
+                onClick={() => onNavigate('contact')}
                 className="rounded-[7px] bg-[#D4AF37] hover:bg-[#b28a3b] px-6 py-3 text-sm font-bold text-[#0a192f] transition-colors flex items-center gap-2"
               >
                 <span>Request Freight Quote</span>

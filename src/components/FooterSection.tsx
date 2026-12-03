@@ -1,9 +1,9 @@
 import { Anchor, Globe2, Mail, MapPin, Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/logisticsData';
-import type { NavSectionId } from './Navbar';
+import type { NavPageId } from './Navbar';
 
 interface FooterSectionProps {
-  onNavigate: (id: NavSectionId) => void;
+  onNavigate: (id: NavPageId) => void;
 }
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -63,23 +63,15 @@ export function FooterSection({ onNavigate }: FooterSectionProps) {
 
           <div className="md:col-span-3 space-y-3 text-sm">
             <div className="font-mono text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">
-              Quick Links
+              Pages
             </div>
             <ul className="space-y-2 text-slate-300">
               <li>
                 <button
-                  onClick={() => onNavigate('hero')}
+                  onClick={() => onNavigate('home')}
                   className="hover:text-[#D4AF37] transition-colors"
                 >
-                  Home &amp; Shipment Tracker
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('vision')}
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  About Us &amp; Standards
+                  Home
                 </button>
               </li>
               <li>
@@ -87,7 +79,15 @@ export function FooterSection({ onNavigate }: FooterSectionProps) {
                   onClick={() => onNavigate('services')}
                   className="hover:text-[#D4AF37] transition-colors"
                 >
-                  Freight &amp; Export Services
+                  Services
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('how-it-works')}
+                  className="hover:text-[#D4AF37] transition-colors"
+                >
+                  How It Works
                 </button>
               </li>
               <li>
@@ -95,15 +95,23 @@ export function FooterSection({ onNavigate }: FooterSectionProps) {
                   onClick={() => onNavigate('network')}
                   className="hover:text-[#D4AF37] transition-colors"
                 >
-                  Global Network &amp; Schedules
+                  Global Network
                 </button>
               </li>
               <li>
                 <button
-                  onClick={() => onNavigate('quote')}
+                  onClick={() => onNavigate('about')}
                   className="hover:text-[#D4AF37] transition-colors"
                 >
-                  Request Freight Quotation
+                  About Us
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('contact')}
+                  className="hover:text-[#D4AF37] transition-colors"
+                >
+                  Contact &amp; Quote
                 </button>
               </li>
             </ul>

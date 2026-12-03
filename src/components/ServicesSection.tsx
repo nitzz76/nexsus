@@ -11,10 +11,10 @@ import {
   X,
 } from 'lucide-react';
 import { SERVICES, type ServiceItem } from '../data/logisticsData';
-import type { NavSectionId } from './Navbar';
+import type { NavPageId } from './Navbar';
 
 interface ServicesSectionProps {
-  onSelectServiceQuote: (serviceTitle: string, target: NavSectionId) => void;
+  onSelectServiceQuote: (serviceTitle: string, target: NavPageId) => void;
 }
 
 function ServiceIcon({ id }: { id: string }) {
@@ -171,7 +171,7 @@ export function ServicesSection({ onSelectServiceQuote }: ServicesSectionProps) 
                   onClick={() => {
                     const title = selectedService.title;
                     setSelectedService(null);
-                    onSelectServiceQuote(title, 'quote');
+                    onSelectServiceQuote(title, 'contact');
                   }}
                   className="rounded-[7px] bg-[#0b2133] hover:bg-[#123c56] px-5 py-2 text-xs font-semibold text-white"
                 >

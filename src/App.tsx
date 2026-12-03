@@ -1,56 +1,71 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
-import { Navbar, type NavSectionId } from './components/Navbar';
+import { Navbar, type NavPageId } from './components/Navbar';
+import { PageHeader } from './components/PageHeader';
 import { HeroSection } from './components/HeroSection';
 import { VisionSection } from './components/VisionSection';
 import { ServicesSection } from './components/ServicesSection';
+import { HowItWorksSection } from './components/HowItWorksSection';
 import { NetworkExplorerSection } from './components/NetworkExplorerSection';
 import { QuoteSection } from './components/QuoteSection';
+import { ContactSection } from './components/ContactSection';
 import { FooterSection } from './components/FooterSection';
 
+const PATH_TO_PAGE: Record<string, NavPageId> = {
+  '/': 'home',
+  '/services': 'services',
+  '/how-it-works': 'how-it-works',
+  '/network': 'network',
+  '/about': 'about',
+  '/contact': 'contact',
+};
+
+const PAGE_TO_PATH: Record<NavPageId, string> = {
+  home: '/',
+  services: '/services',
+  'how-it-works': '/how-it-works',
+  network: '/network',
+  about: '/about',
+  contact: '/contact',
+};
+
+function getPageFromLocation(): NavPageId {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  return PATH_TO_PAGE[path] ?? 'home';
+}
+
 export function App() {
-  const [activeSection, setActiveSection] = useState<NavSectionId>('hero');
+  const [activePage, setActivePage] = useState<NavPageId>(() => getPageFromLocation());
   const [activeHubId, setActiveHubId] = useState<string>('chennai');
   const [preselectedService, setPreselectedService] = useState<string | undefined>(undefined);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
-    const sections: NavSectionId[] = ['hero', 'vision', 'services', 'network', 'quote'];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id as NavSectionId);
-          }
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
+    const onPopState = () => {
+      setActivePage(getPageFromLocation());
+      window.scrollTo(0, 0);
+    };
     const onScroll = () => setShowScrollTop(window.scrollY > 400);
-    window.addEventListener('scroll', onScroll, { passive: true });
 
+    window.addEventListener('popstate', onPopState);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
-      observer.disconnect();
+      window.removeEventListener('popstate', onPopState);
       window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
-  const handleNavigate = useCallback((id: NavSectionId) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  const handleNavigate = useCallback((id: NavPageId) => {
+    const targetPath = PAGE_TO_PATH[id];
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
     }
-    setActiveSection(id);
+    setActivePage(id);
+    window.scrollTo(0, 0);
   }, []);
 
   const handleSelectServiceQuote = useCallback(
-    (serviceTitle: string, target: NavSectionId) => {
+    (serviceTitle: string, target: NavPageId) => {
       setPreselectedService(serviceTitle);
       handleNavigate(target);
     },
@@ -58,30 +73,95 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-white text-[#172b3a]">
-      <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+    <div className="min-h-screen flex flex-col bg-white text-[#172b3a]">
+      <Navbar activePage={activePage} onNavigate={handleNavigate} />
 
-      <main>
-        <HeroSection onNavigate={handleNavigate} />
+      <main className="flex-1">
+        {activePage === 'home' && (
+          <>
+            <HeroSection onNavigate={handleNavigate} />
+            <VisionSection />
+            <ServicesSection onSelectServiceQuote={handleSelectServiceQuote} />
+            <QuoteSection
+              key={preselectedService ?? 'default'}
+              preselectedService={preselectedService}
+            />
+          </>
+        )}
 
-        <VisionSection />
+        {activePage === 'services' && (
+          <>
+            <PageHeader
+              title="Freight & Export Services"
+              subtitle="Six integrated logistics divisions covering air cargo, ocean FCL/LCL shipping, road transport, customs clearance, warehousing, and export crating."
+              currentPage="Services"
+              onNavigate={handleNavigate}
+            />
+            <ServicesSection onSelectServiceQuote={handleSelectServiceQuote} />
+          </>
+        )}
 
-        <ServicesSection onSelectServiceQuote={handleSelectServiceQuote} />
+        {activePage === 'how-it-works' && (
+          <>
+            <PageHeader
+              title="How Our Export Process Works"
+              subtitle="From factory stuffing and ISPM-15 crating to ICEGATE customs clearance and final-mile delivery across 120+ international ports."
+              currentPage="How It Works"
+              onNavigate={handleNavigate}
+            />
+            <HowItWorksSection onNavigate={handleNavigate} />
+          </>
+        )}
 
-        <NetworkExplorerSection
-          activeHubId={activeHubId}
-          onSelectHub={setActiveHubId}
-        />
+        {activePage === 'network' && (
+          <>
+            <PageHeader
+              title="Global Network & Transit Schedules"
+              subtitle="Direct air and ocean corridors connecting Chennai (INMAA) and Colombo (LKCMB) to Asia, Middle East, Europe, and Americas."
+              currentPage="Global Network"
+              onNavigate={handleNavigate}
+            />
+            <NetworkExplorerSection
+              activeHubId={activeHubId}
+              onSelectHub={setActiveHubId}
+            />
+          </>
+        )}
 
-        <QuoteSection
-          key={preselectedService ?? 'default'}
-          preselectedService={preselectedService}
-        />
+        {activePage === 'about' && (
+          <>
+            <PageHeader
+              title="About Nexus Logistics & Export"
+              subtitle="Corporate profile, regulatory standards, and operational leadership across India and Sri Lanka."
+              currentPage="About"
+              onNavigate={handleNavigate}
+            />
+            <div className="pt-4">
+              <VisionSection />
+            </div>
+            <ContactSection />
+          </>
+        )}
+
+        {activePage === 'contact' && (
+          <>
+            <PageHeader
+              title="Contact & Freight Quotation"
+              subtitle="Connect with our Chennai Headquarters or Colombo Maritime Desk for tailored export rates and customs scheduling."
+              currentPage="Contact"
+              onNavigate={handleNavigate}
+            />
+            <ContactSection />
+            <QuoteSection
+              key={preselectedService ?? 'default'}
+              preselectedService={preselectedService}
+            />
+          </>
+        )}
       </main>
 
       <FooterSection onNavigate={handleNavigate} />
 
-      {/* Reference-style Light Grey Scroll-To-Top Button */}
       {showScrollTop && (
         <button
           type="button"

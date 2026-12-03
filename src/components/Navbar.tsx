@@ -1,22 +1,29 @@
 import { useEffect, useState } from 'react';
 import { Anchor, Menu, X } from 'lucide-react';
 
-export type NavSectionId = 'hero' | 'vision' | 'services' | 'network' | 'quote';
+export type NavPageId =
+  | 'home'
+  | 'services'
+  | 'how-it-works'
+  | 'network'
+  | 'about'
+  | 'contact';
 
 interface NavbarProps {
-  activeSection: NavSectionId;
-  onNavigate: (id: NavSectionId) => void;
+  activePage: NavPageId;
+  onNavigate: (id: NavPageId) => void;
 }
 
-const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
-  { id: 'hero', label: 'Home' },
-  { id: 'vision', label: 'About Us' },
+const NAV_ITEMS: { id: NavPageId; label: string }[] = [
+  { id: 'home', label: 'Home' },
   { id: 'services', label: 'Services' },
+  { id: 'how-it-works', label: 'How It Works' },
   { id: 'network', label: 'Global Network' },
-  { id: 'quote', label: 'Freight Quote' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
 ];
 
-export function Navbar({ activeSection, onNavigate }: NavbarProps) {
+export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -28,7 +35,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNav = (id: NavSectionId) => {
+  const handleNav = (id: NavPageId) => {
     setMobileOpen(false);
     onNavigate(id);
   };
@@ -42,7 +49,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <button
-          onClick={() => handleNav('hero')}
+          onClick={() => handleNav('home')}
           className="flex items-center gap-3 text-left"
         >
           <span
@@ -73,12 +80,12 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
         {/* Desktop Nav Links (Uppercase Bold + Gold Underline) */}
         <nav className="hidden lg:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+            const isActive = activePage === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => handleNav(item.id)}
-                className={`relative px-3.5 py-2 text-[13px] font-bold uppercase tracking-[1px] transition-colors group ${
+                className={`relative px-3 py-2 text-[13px] font-bold uppercase tracking-[0.8px] transition-colors group ${
                   isActive
                     ? 'text-[#D4AF37]'
                     : scrolled
@@ -100,8 +107,8 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
         {/* Gold Outline Pill CTA + Mobile Toggle */}
         <div className="flex items-center gap-3">
           <button
-            onClick={() => handleNav('quote')}
-            className="hidden sm:inline-flex items-center justify-center rounded-full border-[1.5px] border-[#D4AF37] px-6 py-2 text-[13px] font-bold uppercase tracking-[1px] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0a192f] transition-all shadow-[0_0_15px_rgba(212,175,55,0.12)] hover:shadow-[0_0_24px_rgba(212,175,55,0.35)]"
+            onClick={() => handleNav('contact')}
+            className="hidden sm:inline-flex items-center justify-center rounded-full border-[1.5px] border-[#D4AF37] px-5 py-2 text-[12px] font-bold uppercase tracking-[1px] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0a192f] transition-all shadow-[0_0_15px_rgba(212,175,55,0.12)] hover:shadow-[0_0_24px_rgba(212,175,55,0.35)]"
           >
             Request Quote
           </button>
@@ -129,7 +136,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
               key={item.id}
               onClick={() => handleNav(item.id)}
               className={`block w-full text-left px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider ${
-                activeSection === item.id
+                activePage === item.id
                   ? 'bg-[#D4AF37] text-[#0a192f]'
                   : 'text-white hover:bg-white/10'
               }`}
